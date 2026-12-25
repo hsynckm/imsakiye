@@ -491,11 +491,26 @@
                                         <option value="sela">Sela / Huzur</option>
                                         <option value="ezan">Ezan Sesi</option>
                                         <option value="zil">Sade Zil</option>
+                                        <option value="ozel">Kendi MP3 Dosyam</option>
                                     </select>
                                     <button type="button" id="testImsakSoundBtn" class="px-2.5 rounded-lg bg-ramadan-gold/20 border border-ramadan-gold/40 text-ramadan-goldLight hover:bg-ramadan-gold/30 transition" title="Sesi Dene">
                                         <i data-lucide="volume-2" class="w-4 h-4"></i>
                                     </button>
+                                    <button type="button" id="stopImsakSoundBtn" class="hidden px-2.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 transition" title="Sesi Durdur">
+                                        <i data-lucide="square" class="w-4 h-4"></i>
+                                    </button>
                                 </div>
+                            </div>
+                        </div>
+                        <!-- İmsak Özel MP3 Yükleme Alanı -->
+                        <div id="imsakCustomAudioBox" class="hidden pt-2 border-t border-white/5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="imsakCustomFile" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ramadan-gold/15 border border-ramadan-gold/35 text-ramadan-goldLight text-xs font-medium hover:bg-ramadan-gold/25 transition">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Cihazdan MP3 Seç</span>
+                                </label>
+                                <input type="file" id="imsakCustomFile" accept="audio/*" class="hidden" />
+                                <span id="imsakCustomFileName" class="text-[11px] text-slate-400 truncate max-w-[160px]">Dosya seçilmedi</span>
                             </div>
                         </div>
                     </div>
@@ -517,12 +532,32 @@
                                     <option value="davul">Ramazan Davulu</option>
                                     <option value="sela">Sela / Huzur</option>
                                     <option value="zil">Sade Zil</option>
+                                    <option value="ozel">Kendi MP3 Dosyam</option>
                                 </select>
                                 <button type="button" id="testIftarSoundBtn" class="px-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 transition" title="Sesi Dene">
                                     <i data-lucide="volume-2" class="w-4 h-4"></i>
                                 </button>
+                                <button type="button" id="stopIftarSoundBtn" class="hidden px-2.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 transition" title="Sesi Durdur">
+                                    <i data-lucide="square" class="w-4 h-4"></i>
+                                </button>
                             </div>
                         </div>
+                        <!-- İftar Özel MP3 Yükleme Alanı -->
+                        <div id="iftarCustomAudioBox" class="hidden pt-2 border-t border-white/5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="iftarCustomFile" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-medium hover:bg-emerald-500/25 transition">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Cihazdan MP3 Seç</span>
+                                </label>
+                                <input type="file" id="iftarCustomFile" accept="audio/*" class="hidden" />
+                                <span id="iftarCustomFileName" class="text-[11px] text-slate-400 truncate max-w-[160px]">Dosya seçilmedi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gerçek MP3 Bilgi Notu -->
+                    <div class="text-[11px] text-slate-400 bg-white/5 rounded-xl p-3 leading-relaxed">
+                        <strong class="text-ramadan-goldLight">Gerçek Ses İpucu:</strong> "Kendi MP3 Dosyam" seçip cihazından istediğin ezan/davul kaydını yükleyebilirsin. GitHub'da kullanıyorsan repo içine <code class="text-slate-200">sesler/ezan.mp3</code>, <code class="text-slate-200">sesler/davul.mp3</code>, <code class="text-slate-200">sesler/sela.mp3</code>, <code class="text-slate-200">sesler/zil.mp3</code> dosyalarını koyduğunda otomatik olarak gerçek sesler çalar.
                     </div>
                 </div>
             </div>
@@ -1124,15 +1159,22 @@
             if (is) is.value = notifSettings.imsakSound;
             if (fe) fe.checked = notifSettings.iftarEnabled;
             if (fs) fs.value = notifSettings.iftarSound;
+            toggleCustomAudioBoxes();
+            refreshCustomAudioLabels();
         }
 
         function saveNotifSettings() {
+            const ie = document.getElementById("imsakNotifEnabled");
+            const io = document.getElementById("imsakOffsetSelect");
+            const is = document.getElementById("imsakSoundSelect");
+            const fe = document.getElementById("iftarNotifEnabled");
+            const fs = document.getElementById("iftarSoundSelect");
             notifSettings = {
-                imsakEnabled: document.getElementById("imsakNotifEnabled").checked,
-                imsakOffset: parseInt(document.getElementById("imsakOffsetSelect").value, 10) || 0,
-                imsakSound: document.getElementById("imsakSoundSelect").value,
-                iftarEnabled: document.getElementById("iftarNotifEnabled").checked,
-                iftarSound: document.getElementById("iftarSoundSelect").value
+                imsakEnabled: ie ? ie.checked : true,
+                imsakOffset: io ? parseInt(io.value, 10) || 0 : 0,
+                imsakSound: is ? is.value : "davul",
+                iftarEnabled: fe ? fe.checked : true,
+                iftarSound: fs ? fs.value : "ezan"
             };
             try {
                 localStorage.setItem("imsakiye_notif_v1", JSON.stringify(notifSettings));
@@ -1140,9 +1182,127 @@
         }
 
         // ==========================================
-        // 5. WEB AUDIO API ALARM SESLERİ
+        // 5. GERÇEK MP3 + INDEXEDDB + YEDEK SES MOTORU
         // ==========================================
-        function playAlarmSound(type) {
+        let currentAudioEl = null;
+        let currentAudioUrl = null;
+
+        // Tarayıcıda büyük MP3 dosyalarını kalıcı saklamak için IndexedDB yardımcısı
+        const AudioStore = {
+            dbName: "ImsakiyeAudioDB",
+            storeName: "sounds",
+            open() {
+                return new Promise((resolve, reject) => {
+                    const req = indexedDB.open(this.dbName, 1);
+                    req.onupgradeneeded = () => {
+                        if (!req.result.objectStoreNames.contains(this.storeName)) {
+                            req.result.createObjectStore(this.storeName);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            },
+            async save(key, file) {
+                const db = await this.open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(this.storeName, "readwrite");
+                    tx.objectStore(this.storeName).put({ blob: file, name: file.name }, key);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            },
+            async get(key) {
+                const db = await this.open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(this.storeName, "readonly");
+                    const req = tx.objectStore(this.storeName).get(key);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+        };
+
+        function toggleCustomAudioBoxes() {
+            const imsakVal = document.getElementById("imsakSoundSelect")?.value;
+            const iftarVal = document.getElementById("iftarSoundSelect")?.value;
+            document.getElementById("imsakCustomAudioBox")?.classList.toggle("hidden", imsakVal !== "ozel");
+            document.getElementById("iftarCustomAudioBox")?.classList.toggle("hidden", iftarVal !== "ozel");
+        }
+
+        async function refreshCustomAudioLabels() {
+            try {
+                const imsakSaved = await AudioStore.get("imsak");
+                const iftarSaved = await AudioStore.get("iftar");
+                const imsakEl = document.getElementById("imsakCustomFileName");
+                const iftarEl = document.getElementById("iftarCustomFileName");
+                if (imsakEl) imsakEl.textContent = imsakSaved ? imsakSaved.name : "Dosya seçilmedi";
+                if (iftarEl) iftarEl.textContent = iftarSaved ? iftarSaved.name : "Dosya seçilmedi";
+            } catch (e) {}
+        }
+
+        function setStopButtonsVisible(visible) {
+            document.getElementById("stopImsakSoundBtn")?.classList.toggle("hidden", !visible);
+            document.getElementById("stopIftarSoundBtn")?.classList.toggle("hidden", !visible);
+        }
+
+        function stopAlarmSound() {
+            if (currentAudioEl) {
+                try {
+                    currentAudioEl.pause();
+                    currentAudioEl.currentTime = 0;
+                } catch (e) {}
+                currentAudioEl = null;
+            }
+            if (currentAudioUrl) {
+                URL.revokeObjectURL(currentAudioUrl);
+                currentAudioUrl = null;
+            }
+            setStopButtonsVisible(false);
+        }
+
+        async function playAlarmSound(type, slot = "imsak") {
+            stopAlarmSound();
+
+            // 1. Kullanıcı kendi cihazından MP3 seçtiyse IndexedDB'den çal
+            if (type === "ozel") {
+                try {
+                    const saved = await AudioStore.get(slot);
+                    if (saved && saved.blob) {
+                        currentAudioUrl = URL.createObjectURL(saved.blob);
+                        currentAudioEl = new Audio(currentAudioUrl);
+                        currentAudioEl.onended = () => stopAlarmSound();
+                        setStopButtonsVisible(true);
+                        await currentAudioEl.play();
+                        return;
+                    } else {
+                        showAlarmToast("MP3 Dosyası Seçilmedi", "Lütfen 'Cihazdan MP3 Seç' butonuna basarak bir ses dosyası yükleyin.");
+                        return;
+                    }
+                } catch (e) {
+                    console.warn("Özel ses çalınamadı, yedek sese geçiliyor:", e);
+                    playSynthSound("zil");
+                    return;
+                }
+            }
+
+            // 2. GitHub / sunucu üzerindeki gerçek MP3 dosyasını (sesler/*.mp3) dene
+            const mp3Path = `./sesler/${type}.mp3`;
+            try {
+                const audio = new Audio(mp3Path);
+                currentAudioEl = audio;
+                audio.onended = () => stopAlarmSound();
+                setStopButtonsVisible(true);
+                await audio.play();
+                return;
+            } catch (e) {
+                // MP3 dosyası henüz eklenmediyse dahili sentetik sese sorunsuz düş
+                stopAlarmSound();
+                playSynthSound(type);
+            }
+        }
+
+        function playSynthSound(type) {
             try {
                 const AudioCtx = window.AudioContext || window.webkitAudioContext;
                 const ctx = new AudioCtx();
@@ -1306,14 +1466,43 @@
             });
 
             document.getElementById("testImsakSoundBtn").addEventListener("click", () => {
-                playAlarmSound(document.getElementById("imsakSoundSelect").value);
+                playAlarmSound(document.getElementById("imsakSoundSelect").value, "imsak");
             });
 
             document.getElementById("testIftarSoundBtn").addEventListener("click", () => {
-                playAlarmSound(document.getElementById("iftarSoundSelect").value);
+                playAlarmSound(document.getElementById("iftarSoundSelect").value, "iftar");
+            });
+
+            document.getElementById("stopImsakSoundBtn").addEventListener("click", stopAlarmSound);
+            document.getElementById("stopIftarSoundBtn").addEventListener("click", stopAlarmSound);
+
+            document.getElementById("imsakSoundSelect").addEventListener("change", toggleCustomAudioBoxes);
+            document.getElementById("iftarSoundSelect").addEventListener("change", toggleCustomAudioBoxes);
+
+            document.getElementById("imsakCustomFile").addEventListener("change", async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                try {
+                    await AudioStore.save("imsak", file);
+                    document.getElementById("imsakCustomFileName").textContent = file.name;
+                } catch (err) {
+                    showAlarmToast("Kayıt Hatası", "Ses dosyası tarayıcıya kaydedilemedi.");
+                }
+            });
+
+            document.getElementById("iftarCustomFile").addEventListener("change", async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                try {
+                    await AudioStore.save("iftar", file);
+                    document.getElementById("iftarCustomFileName").textContent = file.name;
+                } catch (err) {
+                    showAlarmToast("Kayıt Hatası", "Ses dosyası tarayıcıya kaydedilemedi.");
+                }
             });
 
             document.getElementById("closeAlarmToast").addEventListener("click", () => {
+                stopAlarmSound();
                 document.getElementById("alarmToast").classList.add("hidden");
             });
 
@@ -1718,7 +1907,7 @@
                     const alarmKey = `imsak-${dateKey}-${notifSettings.imsakOffset}`;
                     if (Math.abs(now - imsakAlarmTime) < 1500 && lastTriggeredAlarmKey !== alarmKey) {
                         lastTriggeredAlarmKey = alarmKey;
-                        playAlarmSound(notifSettings.imsakSound);
+                        playAlarmSound(notifSettings.imsakSound, "imsak");
                         const msg = notifSettings.imsakOffset === 0
                             ? `İmsak vakti girdi (${todayTimings.imsak}). Oruca başlama zamanı.`
                             : `İmsak vaktine ${notifSettings.imsakOffset} dakika kaldı (${todayTimings.imsak}).`;
@@ -1730,7 +1919,7 @@
                     const alarmKey = `iftar-${dateKey}`;
                     if (Math.abs(now - aksamT) < 1500 && lastTriggeredAlarmKey !== alarmKey) {
                         lastTriggeredAlarmKey = alarmKey;
-                        playAlarmSound(notifSettings.iftarSound);
+                        playAlarmSound(notifSettings.iftarSound, "iftar");
                         showAlarmToast("İftar Vakti!", `Akşam ezanı vakti (${todayTimings.aksam}). Hayırlı iftarlar.`);
                     }
                 }

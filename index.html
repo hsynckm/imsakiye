@@ -488,9 +488,10 @@
                                 <div class="flex gap-1.5">
                                     <select id="imsakSoundSelect" class="w-full bg-ramadan-900 border border-ramadan-gold/25 text-white rounded-lg px-2 py-2 text-xs focus:outline-none focus:border-ramadan-gold">
                                         <option value="davul">Ramazan Davulu</option>
-                                        <option value="sela">Sela / Huzur</option>
-                                        <option value="ezan">Ezan Sesi</option>
-                                        <option value="zil">Sade Zil</option>
+                                        <option value="sabahezani">Sabah Ezanı</option>
+                                        <option value="ramazan">Ramazan Melodisi 1</option>
+                                        <option value="ramazan2">Ramazan Melodisi 2</option>
+                                        <option value="AksamEzani">Akşam Ezanı</option>
                                         <option value="ozel">Kendi MP3 Dosyam</option>
                                     </select>
                                     <button type="button" id="testImsakSoundBtn" class="px-2.5 rounded-lg bg-ramadan-gold/20 border border-ramadan-gold/40 text-ramadan-goldLight hover:bg-ramadan-gold/30 transition" title="Sesi Dene">
@@ -528,10 +529,11 @@
                             <label for="iftarSoundSelect" class="block text-[10px] text-slate-400 uppercase mb-1">Alarm / Ezan Sesi</label>
                             <div class="flex gap-1.5">
                                 <select id="iftarSoundSelect" class="w-full bg-ramadan-900 border border-emerald-500/25 text-white rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-emerald-400">
-                                    <option value="ezan">Akşam Ezanı</option>
+                                    <option value="AksamEzani">Akşam Ezanı</option>
                                     <option value="davul">Ramazan Davulu</option>
-                                    <option value="sela">Sela / Huzur</option>
-                                    <option value="zil">Sade Zil</option>
+                                    <option value="ramazan">Ramazan Melodisi 1</option>
+                                    <option value="ramazan2">Ramazan Melodisi 2</option>
+                                    <option value="sabahezani">Sabah Ezanı</option>
                                     <option value="ozel">Kendi MP3 Dosyam</option>
                                 </select>
                                 <button type="button" id="testIftarSoundBtn" class="px-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 transition" title="Sesi Dene">
@@ -557,7 +559,7 @@
 
                     <!-- Gerçek MP3 Bilgi Notu -->
                     <div class="text-[11px] text-slate-400 bg-white/5 rounded-xl p-3 leading-relaxed">
-                        <strong class="text-ramadan-goldLight">Gerçek Ses İpucu:</strong> "Kendi MP3 Dosyam" seçip cihazından istediğin ezan/davul kaydını yükleyebilirsin. GitHub'da kullanıyorsan repo içine <code class="text-slate-200">sesler/ezan.mp3</code>, <code class="text-slate-200">sesler/davul.mp3</code>, <code class="text-slate-200">sesler/sela.mp3</code>, <code class="text-slate-200">sesler/zil.mp3</code> dosyalarını koyduğunda otomatik olarak gerçek sesler çalar.
+                        <strong class="text-ramadan-goldLight">GitHub MP3 Dosyaları:</strong> <code class="text-slate-200">AksamEzani.mp3</code>, <code class="text-slate-200">davul.mp3</code>, <code class="text-slate-200">ramazan.mp3</code>, <code class="text-slate-200">ramazan2.mp3</code> ve <code class="text-slate-200">sabahezani.mp3</code> dosyalarını doğrudan <code class="text-slate-200">index.html</code> yanına veya <code class="text-slate-200">sesler/</code> klasörüne yüklemeniz yeterlidir.
                     </div>
                 </div>
             </div>
@@ -589,460 +591,326 @@
 
     <script>
         // ==========================================
-        // 1. DÜNYA GENELİ KONUM VERİTABANI (81 İL + DÜNYA ŞEHİRLERİ)
+        // 1. DÜNYA VE TÜRKİYE (81 İL) KONUM VERİTABANI
         // ==========================================
         const WORLD_LOCATIONS = {
             "Turkey": {
                 label: "Türkiye",
                 cities: {
-                    "Adana": ["Seyhan", "Çukurova", "Yüreğir", "Sarıçam", "Ceyhan", "Kozan", "İmamoğlu", "Karataş", "Karaisalı", "Pozantı", "Yumurtalık", "Tufanbeyli", "Feke", "Aladağ", "Saimbeyli"],
-                    "Adıyaman": ["Merkez", "Kahta", "Besni", "Gölbaşı", "Gerger", "Sincik", "Çelikhan", "Tut", "Samsat"],
-                    "Afyonkarahisar": ["Merkez", "Sandıklı", "Dinar", "Bolvadin", "Sinanpaşa", "Emirdağ", "Şuhut", "Çay", "İhsaniye", "İscehisar", "Sultandağı", "Çobanlar", "Dazkırı", "Başmakçı", "Bayat", "Hocalar", "Evciler", "Kızılören"],
-                    "Ağrı": ["Merkez", "Patnos", "Doğubayazıt", "Diyadin", "Eleşkirt", "Tutak", "Taşlıçay", "Hamur"],
-                    "Aksaray": ["Merkez", "Ortaköy", "Eskil", "Gülağaç", "Güzelyurt", "Ağaçören", "Sarıyahşi", "Sultanhanı"],
-                    "Amasya": ["Merkez", "Merzifon", "Suluova", "Taşova", "Gümüşhacıköy", "Göynücek", "Hamamözü"],
-                    "Ankara": ["Çankaya", "Keçiören", "Yenimahalle", "Mamak", "Etimesgut", "Sincan", "Altındağ", "Pursaklar", "Gölbaşı", "Polatlı", "Çubuk", "Kahramankazan", "Beypazarı", "Elmadağ", "Şereflikoçhisar", "Akyurt", "Nallıhan", "Haymana", "Kızılcahamam", "Bala", "Kalecik", "Ayaş", "Güdül", "Çamlıdere", "Evren"],
-                    "Antalya": ["Kepez", "Muratpaşa", "Alanya", "Manavgat", "Konyaaltı", "Serik", "Aksu", "Döşemealtı", "Kumluca", "Kaş", "Korkuteli", "Gazipaşa", "Finike", "Kemer", "Elmalı", "Demre", "Akseki", "Gündoğmuş", "İbradı"],
-                    "Ardahan": ["Merkez", "Göle", "Çıldır", "Hanak", "Posof", "Damal"],
-                    "Artvin": ["Merkez", "Hopa", "Borçka", "Arhavi", "Yusufeli", "Şavşat", "Ardanuç", "Kemalpaşa", "Murgul"],
-                    "Aydın": ["Efeler", "Nazilli", "Söke", "Kuşadası", "Didim", "İncirliova", "Çine", "Germencik", "Bozdoğan", "Köşk", "Kuyucak", "Sultanhisar", "Karacasu", "Buharkent", "Koçarlı", "Yenipazar", "Karpuzlu"],
-                    "Balıkesir": ["Altıeylül", "Karesi", "Edremit", "Bandırma", "Gönen", "Ayvalık", "Burhaniye", "Bigadiç", "Susurluk", "Dursunbey", "Sındırgı", "İvrindi", "Erdek", "Havran", "Kepsut", "Manyas", "Savaştepe", "Balya", "Gömeç", "Marmara"],
-                    "Bartın": ["Merkez", "Ulus", "Amasra", "Kurucaşile"],
-                    "Batman": ["Merkez", "Kozluk", "Sason", "Beşiri", "Gercüş", "Hasankeyf"],
-                    "Bayburt": ["Merkez", "Demirözü", "Aydıntepe"],
-                    "Bilecik": ["Merkez", "Bozüyük", "Osmaneli", "Söğüt", "Gölpazarı", "Pazaryeri", "İnhisar", "Yenipazar"],
-                    "Bingöl": ["Merkez", "Genç", "Solhan", "Karlıova", "Adaklı", "Kiğı", "Yedisu", "Yayladere"],
-                    "Bitlis": ["Merkez", "Tatvan", "Güroymak", "Ahlat", "Hizan", "Mutki", "Adilcevaz"],
-                    "Bolu": ["Merkez", "Gerede", "Mudurnu", "Göynük", "Mengen", "Yeniçağa", "Dörtdivan", "Seben", "Kıbrıscık"],
-                    "Burdur": ["Merkez", "Bucak", "Gölhisar", "Yeşilova", "Çavdır", "Tefenni", "Ağlasun", "Karamanlı", "Altınyayla", "Çeltikçi", "Kemer"],
-                    "Bursa": ["Osmangazi", "Yıldırım", "Nilüfer", "İnegöl", "Gemlik", "Mustafakemalpaşa", "Mudanya", "Gürsu", "Karacabey", "Orhangazi", "Kestel", "Yenişehir", "İznik", "Orhaneli", "Keles", "Büyükorhan", "Harmancık"],
-                    "Çanakkale": ["Merkez", "Biga", "Çan", "Gelibolu", "Ayvacık", "Yenice", "Ezine", "Bayramiç", "Lapseki", "Eceabat", "Gökçeada", "Bozcaada"],
-                    "Çankırı": ["Merkez", "Çerkeş", "Ilgaz", "Orta", "Şabanözü", "Kurşunlu", "Yapraklı", "Kızılırmak", "Atkaracalar", "Eldivan", "Korgun", "Bayramören"],
-                    "Çorum": ["Merkez", "Sungurlu", "Osmancık", "İskilip", "Alaca", "Bayat", "Mecitözü", "Kargı", "Ortaköy", "Uğurludağ", "Dodurga", "Oğuzlar", "Laçin", "Boğazkale"],
-                    "Denizli": ["Pamukkale", "Merkezefendi", "Çivril", "Acıpayam", "Tavas", "Honaz", "Sarayköy", "Buldan", "Kale", "Çal", "Çameli", "Serinhisar", "Bozkurt", "Güney", "Çardak", "Bekilli", "Beyağaç", "Babadağ", "Baklan"],
-                    "Diyarbakır": ["Bağlar", "Kayapınar", "Yenişehir", "Ergani", "Bismil", "Sur", "Silvan", "Çınar", "Çermik", "Dicle", "Kulp", "Hani", "Lice", "Eğil", "Hazro", "Kocaköy", "Çüngüş"],
-                    "Düzce": ["Merkez", "Akçakoca", "Kaynaşlı", "Gölyaka", "Çilimli", "Yığılca", "Gümüşova", "Cumayeri"],
-                    "Edirne": ["Merkez", "Keşan", "Uzunköprü", "İpsala", "Havsa", "Meriç", "Enez", "Süloğlu", "Lalapaşa"],
-                    "Elazığ": ["Merkez", "Kovancılar", "Karakoçan", "Palu", "Arıcak", "Baskil", "Maden", "Sivrice", "Alacakaya", "Keban", "Ağın"],
-                    "Erzincan": ["Merkez", "Tercan", "Üzümlü", "Refahiye", "Çayırlı", "İliç", "Kemah", "Kemaliye", "Otlukbeli"],
-                    "Erzurum": ["Yakutiye", "Palandöken", "Aziziye", "Horasan", "Oltu", "Pasinler", "Karayazı", "Hınıs", "Tekman", "Karaçoban", "Aşkale", "Şenkaya", "Çat", "Köprüköy", "İspir", "Tortum", "Narman", "Uzundere", "Olur", "Pazaryolu"],
-                    "Eskişehir": ["Odunpazarı", "Tepebaşı", "Sivrihisar", "Çifteler", "Seyitgazi", "Alpu", "Mihalıççık", "Mahmudiye", "Beylikova", "İnönü", "Günyüzü", "Sarıcakaya", "Mihalgazi", "Han"],
-                    "Gaziantep": ["Şahinbey", "Şehitkamil", "Nizip", "İslahiye", "Nurdağı", "Araban", "Oğuzeli", "Yavuzeli", "Karkamış"],
-                    "Giresun": ["Merkez", "Bulancak", "Espiye", "Görele", "Tirebolu", "Dereli", "Şebinkarahisar", "Keşap", "Yağlıdere", "Alucra", "Piraziz", "Eynesil", "Güce", "Çanakçı", "Doğankent", "Çamoluk"],
-                    "Gümüşhane": ["Merkez", "Kelkit", "Şiran", "Kürtün", "Torul", "Köse"],
-                    "Hakkari": ["Merkez", "Yüksekova", "Şemdinli", "Derecik", "Çukurca"],
-                    "Hatay": ["Antakya", "İskenderun", "Defne", "Dörtyol", "Samandağ", "Kırıkhan", "Reyhanlı", "Arsuz", "Altınözü", "Hassa", "Erzin", "Payas", "Belen", "Yayladağı", "Kumlu"],
+                    "Adana": ["Seyhan", "Çukurova", "Yüreğir", "Sarıçam", "Ceyhan", "Kozan"],
+                    "Adıyaman": ["Merkez", "Kahta", "Besni", "Gölbaşı"],
+                    "Afyonkarahisar": ["Merkez", "Sandıklı", "Dinar", "Bolvadin", "Emirdağ"],
+                    "Ağrı": ["Merkez", "Patnos", "Doğubayazıt", "Diyadin"],
+                    "Aksaray": ["Merkez", "Ortaköy", "Eskil", "Gülağaç"],
+                    "Amasya": ["Merkez", "Merzifon", "Suluova", "Taşova"],
+                    "Ankara": ["Çankaya", "Keçiören", "Yenimahalle", "Mamak", "Etimesgut", "Sincan", "Altındağ", "Pursaklar", "Gölbaşı", "Polatlı"],
+                    "Antalya": ["Muratpaşa", "Kepez", "Konyaaltı", "Alanya", "Manavgat", "Serik", "Döşemealtı", "Aksu", "Kemer", "Kaş"],
+                    "Ardahan": ["Merkez", "Göle", "Çıldır", "Hanak"],
+                    "Artvin": ["Merkez", "Hopa", "Arhavi", "Borçka", "Yusufeli"],
+                    "Aydın": ["Efeler", "Nazilli", "Söke", "Kuşadası", "Didim", "İncirliova"],
+                    "Balıkesir": ["Altıeylül", "Karesi", "Bandırma", "Edremit", "Gönen", "Ayvalık", "Burhaniye"],
+                    "Bartın": ["Merkez", "Amasra", "Ulus", "Kurucaşile"],
+                    "Batman": ["Merkez", "Kozluk", "Sason", "Beşiri"],
+                    "Bayburt": ["Merkez", "Aydıntepe", "Demirözü"],
+                    "Bilecik": ["Merkez", "Bozüyük", "Osmaneli", "Söğüt"],
+                    "Bingöl": ["Merkez", "Genç", "Solhan", "Karlıova"],
+                    "Bitlis": ["Merkez", "Tatvan", "Güroymak", "Ahlat", "Adilcevaz"],
+                    "Bolu": ["Merkez", "Gerede", "Mudurnu", "Göynük", "Mengen"],
+                    "Burdur": ["Merkez", "Bucak", "Gölhisar", "Yeşilova"],
+                    "Bursa": ["Osmangazi", "Yıldırım", "Nilüfer", "İnegöl", "Gemlik", "Mustafakemalpaşa", "Mudanya", "Gürsu", "Kestel", "Karacabey"],
+                    "Çanakkale": ["Merkez", "Biga", "Çan", "Gelibolu", "Ayvacık", "Ezine"],
+                    "Çankırı": ["Merkez", "Çerkeş", "Ilgaz", "Kurşunlu"],
+                    "Çorum": ["Merkez", "Sungurlu", "Osmancık", "İskilip", "Alaca"],
+                    "Denizli": ["Pamukkale", "Merkezefendi", "Çivril", "Acıpayam", "Tavas", "Sarayköy"],
+                    "Diyarbakır": ["Bağlar", "Kayapınar", "Yenişehir", "Sur", "Ergani", "Bismil", "Silvan"],
+                    "Düzce": ["Merkez", "Akçakoca", "Kaynaşlı", "Gölyaka", "Cumayeri"],
+                    "Edirne": ["Merkez", "Keşan", "Uzunköprü", "İpsala", "Havsa"],
+                    "Elazığ": ["Merkez", "Kovancılar", "Karakoçan", "Palu", "Baskil"],
+                    "Erzincan": ["Merkez", "Tercan", "Üzümlü", "Refahiye"],
+                    "Erzurum": ["Yakutiye", "Palandöken", "Aziziye", "Horasan", "Oltu", "Pasinler"],
+                    "Eskişehir": ["Odunpazarı", "Tepebaşı", "Sivrihisar", "Çifteler", "Seyitgazi"],
+                    "Gaziantep": ["Şahinbey", "Şehitkamil", "Nizip", "İslahiye", "Nurdağı", "Oğuzeli"],
+                    "Giresun": ["Merkez", "Bulancak", "Espiye", "Görele", "Tirebolu"],
+                    "Gümüşhane": ["Merkez", "Kelkit", "Şiran", "Torul"],
+                    "Hakkari": ["Merkez", "Yüksekova", "Şemdinli", "Çukurca"],
+                    "Hatay": ["Antakya", "İskenderun", "Defne", "Dörtyol", "Samandağ", "Kırıkhan", "Reyhanlı"],
                     "Iğdır": ["Merkez", "Tuzluca", "Aralık", "Karakoyunlu"],
-                    "Isparta": ["Merkez", "Yalvaç", "Eğirdir", "Şarkikaraağaç", "Gelendost", "Keçiborlu", "Senirkent", "Sütçüler", "Gönen", "Uluborlu", "Atabey", "Aksu", "Yenişarbademli"],
-                    "İstanbul": ["Esenyurt", "Küçükçekmece", "Bağcılar", "Pendik", "Ümraniye", "Bahçelievler", "Sultangazi", "Üsküdar", "Maltepe", "Gaziosmanpaşa", "Kadıköy", "Kartal", "Başakşehir", "Esenler", "Avcılar", "Kağıthane", "Fatih", "Sancaktepe", "Ataşehir", "Eyüpsultan", "Beylikdüzü", "Sarıyer", "Sultanbeyli", "Zeytinburnu", "Güngören", "Arnavutköy", "Şişli", "Bayrampaşa", "Tuzla", "Büyükçekmece", "Çekmeköy", "Beykoz", "Beyoğlu", "Bakırköy", "Silivri", "Beşiktaş", "Çatalca", "Şile", "Adalar"],
-                    "İzmir": ["Buca", "Karabağlar", "Bornova", "Karşıyaka", "Konak", "Bayraklı", "Çiğli", "Torbalı", "Menemen", "Gaziemir", "Ödemiş", "Kemalpaşa", "Bergama", "Aliağa", "Menderes", "Tire", "Balçova", "Urla", "Narlıdere", "Dikili", "Kiraz", "Seferihisar", "Çeşme", "Bayındır", "Selçuk", "Foça", "Güzelbahçe", "Kınık", "Beydağ", "Karaburun"],
-                    "Kahramanmaraş": ["Onikişubat", "Dulkadiroğlu", "Elbistan", "Afşin", "Türkoğlu", "Pazarcık", "Göksun", "Andırın", "Çağlayancerit", "Nurhak", "Ekinözü"],
-                    "Karabük": ["Merkez", "Safranbolu", "Yenice", "Eskipazar", "Eflani", "Ovacık"],
-                    "Karaman": ["Merkez", "Ermenek", "Sarıveliler", "Ayrancı", "Kazımkarabekir", "Başyayla"],
-                    "Kars": ["Merkez", "Kağızman", "Sarıkamış", "Selim", "Digor", "Arpaçay", "Akyaka", "Susuz"],
-                    "Kastamonu": ["Merkez", "Tosya", "Taşköprü", "Cide", "İnebolu", "Araç", "Devrekani", "Bozkurt", "Daday", "Azdavay", "Çatalzeytin", "Küre", "Doğanyurt", "İhsangazi", "Pınarbaşı", "Şenpazar", "Abana", "Seydiler", "Hanönü", "Ağlı"],
-                    "Kayseri": ["Melikgazi", "Kocasinan", "Talas", "Develi", "Yahyalı", "Bünyan", "İncesu", "Pınarbaşı", "Tomarza", "Yeşilhisar", "Sarıoğlan", "Hacılar", "Sarız", "Akkışla", "Felahiye", "Özvatan"],
-                    "Kırıkkale": ["Merkez", "Yahşihan", "Keskin", "Delice", "Bahşili", "Sulakyurt", "Balışeyh", "Karakeçili", "Çelebi"],
-                    "Kırklareli": ["Merkez", "Lüleburgaz", "Babaeski", "Vize", "Pınarhisar", "Demirköy", "Pehlivanköy", "Kofçaz"],
-                    "Kırşehir": ["Merkez", "Kaman", "Mucur", "Çiçekdağı", "Akpınar", "Boztepe", "Akçakent"],
+                    "Isparta": ["Merkez", "Yalvaç", "Eğirdir", "Şarkikaraağaç"],
+                    "İstanbul": ["Fatih", "Kadıköy", "Üsküdar", "Beşiktaş", "Bakırköy", "Pendik", "Başakşehir", "Ümraniye", "Bağcılar", "Esenyurt", "Kartal", "Maltepe", "Şişli", "Beyoğlu", "Sarıyer", "Beylikdüzü", "Tuzla", "Küçükçekmece", "Büyükçekmece", "Eyüpsultan", "Gaziosmanpaşa", "Ataşehir", "Sancaktepe", "Çekmeköy"],
+                    "İzmir": ["Konak", "Karşıyaka", "Bornova", "Buca", "Karabağlar", "Bayraklı", "Çiğli", "Gaziemir", "Torbalı", "Menemen", "Ödemiş", "Çeşme", "Urla"],
+                    "Kahramanmaraş": ["Onikişubat", "Dulkadiroğlu", "Elbistan", "Afşin", "Türkoğlu", "Pazarcık"],
+                    "Karabük": ["Merkez", "Safranbolu", "Yenice", "Eskipazar"],
+                    "Karaman": ["Merkez", "Ermenek", "Sarıveliler", "Ayrancı"],
+                    "Kars": ["Merkez", "Kağızman", "Sarıkamış", "Selim"],
+                    "Kastamonu": ["Merkez", "Tosya", "Taşköprü", "İnebolu", "Cide"],
+                    "Kayseri": ["Melikgazi", "Kocasinan", "Talas", "Develi", "Yahyalı", "Bünyan"],
+                    "Kırıkkale": ["Merkez", "Yahşihan", "Keskin", "Delice"],
+                    "Kırklareli": ["Merkez", "Lüleburgaz", "Babaeski", "Vize", "Pınarhisar"],
+                    "Kırşehir": ["Merkez", "Kaman", "Mucur", "Çiçekdağı"],
                     "Kilis": ["Merkez", "Musabeyli", "Elbeyli", "Polateli"],
                     "Kocaeli": ["İzmit", "Gebze", "Darıca", "Körfez", "Gölcük", "Derince", "Çayırova", "Kartepe", "Başiskele", "Karamürsel", "Kandıra", "Dilovası"],
-                    "Konya": ["Selçuklu", "Meram", "Karatay", "Ereğli", "Akşehir", "Beyşehir", "Çumra", "Seydişehir", "Ilgın", "Cihanbeyli", "Kulu", "Karapınar", "Kadınhanı", "Sarayönü", "Bozkır", "Yunak", "Doğanhisar", "Hüyük", "Altınekin", "Hadim", "Çeltik", "Emirgazi", "Tuzlukçu", "Derebucak", "Akören", "Halkapınar", "Güneysınır", "Taşkent", "Ahırlı", "Derbent", "Yalıhüyük"],
-                    "Kütahya": ["Merkez", "Tavşanlı", "Simav", "Gediz", "Emet", "Altıntaş", "Domaniç", "Hisarcık", "Aslanapa", "Çavdarhisar", "Şaphane", "Pazarlar", "Dumlupınar"],
-                    "Malatya": ["Battalgazi", "Yeşilyurt", "Doğanşehir", "Akçadağ", "Darende", "Hekimhan", "Yazıhan", "Pütürge", "Arapgir", "Kuluncak", "Arguvan", "Kale", "Doğanyol"],
-                    "Manisa": ["Yunusemre", "Şehzadeler", "Akhisar", "Turgutlu", "Salihli", "Soma", "Alaşehir", "Saruhanlı", "Kula", "Kırkağaç", "Demirci", "Sarıgöl", "Gördes", "Selendi", "Ahmetli", "Gölmarmara", "Köprübaşı"],
-                    "Mardin": ["Kızıltepe", "Artuklu", "Midyat", "Nusaybin", "Derik", "Mazıdağı", "Dargeçit", "Savur", "Yeşilli", "Ömerli"],
-                    "Mersin": ["Tarsus", "Toroslar", "Yenişehir", "Akdeniz", "Mezitli", "Erdemli", "Silifke", "Anamur", "Mut", "Bozyazı", "Gülnar", "Aydıncık", "Çamlıyayla"],
-                    "Muğla": ["Bodrum", "Fethiye", "Milas", "Menteşe", "Marmaris", "Seydikemer", "Ortaca", "Yatağan", "Dalaman", "Köyceğiz", "Ula", "Datça", "Kavaklıdere"],
-                    "Muş": ["Merkez", "Bulanık", "Malazgirt", "Varto", "Hasköy", "Korkut"],
-                    "Nevşehir": ["Merkez", "Ürgüp", "Avanos", "Gülşehir", "Derinkuyu", "Acıgöl", "Kozaklı", "Hacıbektaş"],
-                    "Niğde": ["Merkez", "Bor", "Çiftlik", "Ulukışla", "Altunhisar", "Çamardı"],
-                    "Ordu": ["Altınordu", "Ünye", "Fatsa", "Gölköy", "Perşembe", "Kumru", "Korgan", "Aybastı", "Akkuş", "Ulubey", "Mesudiye", "İkizce", "Gürgentepe", "Çatalpınar", "Çaybaşı", "Kabataş", "Kabadüz", "Çamaş", "Gülyalı"],
-                    "Osmaniye": ["Merkez", "Kadirli", "Düziçi", "Bahçe", "Toprakkale", "Sumbas", "Hasanbeyli"],
-                    "Rize": ["Merkez", "Çayeli", "Ardeşen", "Pazar", "Fındıklı", "Güneysu", "Kalkandere", "İyidere", "Derepazarı", "Çamlıhemşin", "İkizdere", "Hemşin"],
-                    "Sakarya": ["Adapazarı", "Serdivan", "Akyazı", "Erenler", "Hendek", "Karasu", "Geyve", "Arifiye", "Sapanca", "Pamukova", "Ferizli", "Kaynarca", "Kocaali", "Söğütlü", "Karapürçek", "Taraklı"],
-                    "Samsun": ["İlkadım", "Atakum", "Bafra", "Çarşamba", "Canik", "Vezirköprü", "Terme", "Tekkeköy", "Havza", "Alaçam", "19 Mayıs", "Ayvacık", "Kavak", "Salıpazarı", "Asarcık", "Ladik", "Yakakent"],
-                    "Siirt": ["Merkez", "Kurtalan", "Pervari", "Baykan", "Şirvan", "Eruh", "Tillo"],
-                    "Sinop": ["Merkez", "Boyabat", "Gerze", "Ayancık", "Durağan", "Türkeli", "Erfelek", "Dikmen", "Saraydüzü"],
-                    "Sivas": ["Merkez", "Şarkışla", "Yıldızeli", "Suşehri", "Gemerek", "Zara", "Kangal", "Gürün", "Divriği", "Koyulhisar", "Altınyayla", "Hafik", "Ulaş", "İmranlı", "Akıncılar", "Gölova", "Doğanşar"],
-                    "Şanlıurfa": ["Eyyübiye", "Haliliye", "Siverek", "Viranşehir", "Karaköprü", "Akçakale", "Suruç", "Birecik", "Ceylanpınar", "Harran", "Bozova", "Hilvan", "Halfeti"],
-                    "Şırnak": ["Cizre", "Silopi", "Merkez", "İdil", "Uludere", "Beytüşşebap", "Güçlükonak"],
-                    "Tekirdağ": ["Çorlu", "Süleymanpaşa", "Çerkezköy", "Kapaklı", "Ergene", "Malkara", "Saray", "Hayrabolu", "Şarköy", "Muratlı", "Marmaraereğlisi"],
-                    "Tokat": ["Merkez", "Erbaa", "Turhal", "Niksar", "Zile", "Reşadiye", "Almus", "Pazar", "Başçiftlik", "Yeşilyurt", "Artova", "Sulusaray"],
-                    "Trabzon": ["Ortahisar", "Akçaabat", "Araklı", "Of", "Yomra", "Arsin", "Vakfıkebir", "Sürmene", "Maçka", "Beşikdüzü", "Çarşıbaşı", "Tonya", "Düzköy", "Çaykara", "Şalpazarı", "Hayrat", "Köprübaşı", "Dernekpazarı"],
-                    "Tunceli": ["Merkez", "Pertek", "Mazgirt", "Çemişgezek", "Hozat", "Ovacık", "Pülümür", "Nazımiye"],
-                    "Uşak": ["Merkez", "Banaz", "Eşme", "Sivaslı", "Ulubey", "Karahallı"],
-                    "Van": ["İpekyolu", "Erciş", "Tuşba", "Edremit", "Özalp", "Çaldıran", "Başkale", "Muradiye", "Gürpınar", "Gevaş", "Saray", "Çatak", "Bahçesaray"],
-                    "Yalova": ["Merkez", "Çiftlikköy", "Çınarcık", "Altınova", "Armutlu", "Termal"],
-                    "Yozgat": ["Merkez", "Sorgun", "Akdağmadeni", "Yerköy", "Boğazlıyan", "Sarıkaya", "Çekerek", "Şefaatli", "Saraykent", "Çayıralan", "Kadışehri", "Aydıncık", "Yenifakılı", "Çandır"],
-                    "Zonguldak": ["Ereğli", "Merkez", "Çaycuma", "Devrek", "Kozlu", "Alaplı", "Kilimli", "Gökçebey"]
-                }
-            },
-            "Cyprus": {
-                label: "KKTC (Kuzey Kıbrıs)",
-                cities: {
-                    "Nicosia": ["Lefkoşa Merkez", "Gönyeli", "Alayköy", "Değirmenlik"],
-                    "Famagusta": ["Gazimağusa Merkez", "Geçitkale", "Akdoğan", "Tatlısu"],
-                    "Kyrenia": ["Girne Merkez", "Alsancak", "Lapta", "Çatalköy", "Esentepe"],
-                    "Morphou": ["Güzelyurt Merkez", "Bostancı"],
-                    "Iskele": ["İskele Merkez", "Mehmetçik", "Yeni Erenköy", "Dipkarpaz"],
-                    "Lefka": ["Lefke Merkez", "Gemikonağı"]
+                    "Konya": ["Selçuklu", "Meram", "Karatay", "Ereğli", "Akşehir", "Beyşehir", "Çumra", "Seydişehir"],
+                    "Kütahya": ["Merkez", "Tavşanlı", "Simav", "Gediz", "Emet"],
+                    "Malatya": ["Battalgazi", "Yeşilyurt", "Doğanşehir", "Akçadağ", "Darende"],
+                    "Manisa": ["Yunusemre", "Şehzadeler", "Akhisar", "Turgutlu", "Salihli", "Soma", "Alaşehir"],
+                    "Mardin": ["Artuklu", "Kızıltepe", "Midyat", "Nusaybin", "Derik"],
+                    "Mersin": ["Yenişehir", "Mezitli", "Toroslar", "Akdeniz", "Tarsus", "Erdemli", "Silifke", "Anamur"],
+                    "Muğla": ["Menteşe", "Bodrum", "Fethiye", "Milas", "Marmaris", "Seydikemer", "Ortaca", "Dalaman", "Datça"],
+                    "Muş": ["Merkez", "Bulanık", "Malazgirt", "Varto"],
+                    "Nevşehir": ["Merkez", "Ürgüp", "Avanos", "Gülşehir", "Derinkuyu"],
+                    "Niğde": ["Merkez", "Bor", "Çiftlik", "Ulukışla"],
+                    "Ordu": ["Altınordu", "Ünye", "Fatsa", "Perşembe", "Kumru"],
+                    "Osmaniye": ["Merkez", "Kadirli", "Düziçi", "Bahçe"],
+                    "Rize": ["Merkez", "Çayeli", "Ardeşen", "Pazar", "Fındıklı"],
+                    "Sakarya": ["Adapazarı", "Serdivan", "Akyazı", "Erenler", "Hendek", "Karasu", "Geyve", "Arifiye", "Sapanca"],
+                    "Samsun": ["İlkadım", "Atakum", "Canik", "Bafra", "Çarşamba", "Vezirköprü", "Terme"],
+                    "Siirt": ["Merkez", "Kurtalan", "Pervari", "Baykan"],
+                    "Sinop": ["Merkez", "Boyabat", "Gerze", "Ayancık", "Durağan"],
+                    "Sivas": ["Merkez", "Şarkışla", "Yıldızeli", "Suşehri", "Zara", "Kangal"],
+                    "Şanlıurfa": ["Haliliye", "Eyyübiye", "Karaköprü", "Siverek", "Viranşehir", "Suruç", "Akçakale", "Birecik"],
+                    "Şırnak": ["Merkez", "Cizre", "Silopi", "İdil", "Uludere"],
+                    "Tekirdağ": ["Süleymanpaşa", "Çorlu", "Çerkezköy", "Kapaklı", "Ergene", "Malkara", "Saray", "Şarköy"],
+                    "Tokat": ["Merkez", "Erbaa", "Turhal", "Niksar", "Zile", "Reşadiye"],
+                    "Trabzon": ["Ortahisar", "Akçaabat", "Araklı", "Of", "Yomra", "Arsin", "Vakfıkebir", "Sürmene"],
+                    "Tunceli": ["Merkez", "Pertek", "Mazgirt", "Çemişgezek"],
+                    "Uşak": ["Merkez", "Banaz", "Eşme", "Sivaslı"],
+                    "Van": ["İpekyolu", "Tuşba", "Edremit", "Erciş", "Özalp", "Çaldıran"],
+                    "Yalova": ["Merkez", "Çiftlikköy", "Çınarcık", "Altınova", "Armutlu"],
+                    "Yozgat": ["Merkez", "Sorgun", "Akdağmadeni", "Yerköy", "Boğazlıyan"],
+                    "Zonguldak": ["Merkez", "Ereğli", "Çaycuma", "Devrek", "Kozlu", "Kilimli"]
                 }
             },
             "Germany": {
                 label: "Almanya",
                 cities: {
-                    "Berlin": ["Mitte", "Kreuzberg", "Neukölln", "Spandau", "Wedding", "Charlottenburg"],
-                    "Munich": ["Altstadt", "Schwabing", "Pasing", "Sendling", "Giesing"],
-                    "Cologne": ["Innenstadt", "Ehrenfeld", "Mülheim", "Kalk", "Nippes"],
-                    "Frankfurt": ["Innenstadt", "Sachsenhausen", "Bornheim", "Gallus", "Höchst"],
-                    "Hamburg": ["Mitte", "Altona", "Harburg", "Wandsbek", "Eimsbüttel"],
-                    "Stuttgart": ["Mitte", "Bad Cannstatt", "Vaihingen", "Feuerbach"],
-                    "Düsseldorf": ["Altstadt", "Oberbilk", "Eller", "Benrath"],
-                    "Dortmund": ["Innenstadt", "Nordstadt", "Hörde", "Hombruch"],
-                    "Essen": ["Stadtmitte", "Altenessen", "Rüttenscheid", "Steele"],
-                    "Bremen": ["Mitte", "Gröpelingen", "Hemelingen", "Vegesack"],
-                    "Hannover": ["Mitte", "Linden", "Vahrenwald", "Ricklingen"],
-                    "Leipzig": ["Mitte", "Plagwitz", "Connewitz", "Gohlis"],
-                    "Nuremberg": ["Altstadt", "Gostenhof", "Südstadt", "Langwasser"],
-                    "Duisburg": ["Mitte", "Marxloh", "Hamborn", "Rheinhausen"],
-                    "Bochum": ["Mitte", "Wattenscheid", "Langendreer"],
-                    "Wuppertal": ["Elberfeld", "Barmen", "Vohwinkel"],
-                    "Bielefeld": ["Mitte", "Brackwede", "Sennestadt"],
-                    "Bonn": ["Zentrum", "Bad Godesberg", "Beuel"],
-                    "Mannheim": ["Innenstadt", "Neckarstadt", "Jungbusch"],
-                    "Karlsruhe": ["Innenstadt", "Durlach", "Mühlburg"],
-                    "Wiesbaden": ["Mitte", "Biebrich", "Dotzheim"],
-                    "Augsburg": ["Innenstadt", "Oberhausen", "Lechhausen"],
-                    "Aachen": ["Mitte", "Burtscheid", "Brand"],
-                    "Gelsenkirchen": ["Mitte", "Buer", "Ückendorf"]
+                    "Berlin": ["Mitte", "Kreuzberg", "Neukölln", "Spandau", "Charlottenburg"],
+                    "Münih": ["Merkez", "Pasing", "Schwabing", "Sendling"],
+                    "Köln": ["Merkez", "Ehrenfeld", "Mülheim", "Kalk", "Nippes"],
+                    "Frankfurt": ["Merkez", "Höchst", "Sachsenhausen", "Bornheim"],
+                    "Hamburg": ["Altona", "Mitte", "Harburg", "Wandsbek"],
+                    "Stuttgart": ["Merkez", "Bad Cannstatt", "Feuerbach", "Vaihingen"],
+                    "Düsseldorf": ["Merkez", "Oberbilk", "Bilk", "Rath"],
+                    "Dortmund": ["Merkez", "Nordstadt", "Hörde", "Huckarde"],
+                    "Essen": ["Merkez", "Altenessen", "Rüttenscheid"],
+                    "Nürnberg": ["Merkez", "Gostenhof", "Langwasser"],
+                    "Hannover": ["Merkez", "Linden", "Vahrenwald"],
+                    "Bremen": ["Merkez", "Gröpelingen", "Hemelingen"]
                 }
             },
             "United Kingdom": {
-                label: "İngiltere",
+                label: "İngiltere (Birleşik Krallık)",
                 cities: {
-                    "London": ["Westminster", "Hackney", "Tower Hamlets", "Camden", "Enfield", "Haringey", "Newham"],
-                    "Birmingham": ["City Centre", "Edgbaston", "Sparkhill", "Aston", "Alum Rock"],
-                    "Manchester": ["City Centre", "Salford", "Didsbury", "Rusholme", "Cheetham Hill"],
-                    "Leeds": ["City Centre", "Harehills", "Headingley", "Beeston"],
-                    "Liverpool": ["City Centre", "Toxteth", "Wavertree", "Anfield"],
-                    "Glasgow": ["City Centre", "Pollokshields", "Govanhill", "West End"],
-                    "Edinburgh": ["Old Town", "New Town", "Leith", "Morningside"],
-                    "Bristol": ["City Centre", "Easton", "Clifton", "St Pauls"],
-                    "Sheffield": ["City Centre", "Darnall", "Fir Vale", "Broomhill"],
-                    "Leicester": ["City Centre", "Highfields", "Belgrave", "Evington"],
-                    "Bradford": ["City Centre", "Manningham", "Girlington", "Shipley"],
-                    "Coventry": ["City Centre", "Foleshill", "Earlsdon"],
-                    "Nottingham": ["City Centre", "Hyson Green", "Radford"],
-                    "Newcastle": ["City Centre", "Fenham", "Jesmond"],
-                    "Cardiff": ["City Centre", "Riverside", "Grangetown"],
-                    "Belfast": ["City Centre", "Queens Quarter", "Titanic Quarter"],
-                    "Oxford": ["City Centre", "Cowley", "Headington"],
-                    "Cambridge": ["City Centre", "Mill Road", "Chesterton"]
+                    "London": ["Westminster", "Hackney", "Tower Hamlets", "Enfield", "Haringey", "Camden", "Newham"],
+                    "Manchester": ["Merkez", "Rusholme", "Cheetham Hill", "Trafford"],
+                    "Birmingham": ["Merkez", "Sparkhill", "Alum Rock", "Small Heath"],
+                    "Leeds": ["Merkez", "Harehills", "Beeston"],
+                    "Liverpool": ["Merkez", "Toxteth", "Anfield"],
+                    "Edinburgh": ["Merkez", "Leith", "Newington"]
                 }
             },
             "France": {
                 label: "Fransa",
                 cities: {
-                    "Paris": ["1er Arrondissement", "Saint-Denis", "Montmartre", "Créteil", "Argenteuil"],
-                    "Lyon": ["Bellecour", "Villeurbanne", "Vénissieux", "Part-Dieu"],
-                    "Marseille": ["Vieux-Port", "La Joliette", "Castellane", "Noailles"],
-                    "Toulouse": ["Capitole", "Mirail", "Saint-Cyprien"],
-                    "Nice": ["Centre", "Vieux-Nice", "Ariane"],
-                    "Nantes": ["Centre", "Bellevue", "Malakoff"],
-                    "Strasbourg": ["Centre", "Neudorf", "Hautepierre", "Schiltigheim"],
-                    "Montpellier": ["Écusson", "La Paillade", "Antigone"],
-                    "Bordeaux": ["Centre", "Bastide", "Saint-Michel"],
-                    "Lille": ["Centre", "Wazemmes", "Roubaix", "Tourcoing"],
-                    "Rennes": ["Centre", "Le Blosne", "Villejean"],
-                    "Reims": ["Centre", "Croix-Rouge"],
-                    "Metz": ["Centre", "Borny", "Sablon"],
-                    "Mulhouse": ["Centre", "Bourtzwiller", "Coteaux"],
-                    "Grenoble": ["Centre", "Villeneuve", "Échirolles"],
-                    "Dijon": ["Centre", "Fontaine-d'Ouche"]
+                    "Paris": ["Merkez", "Saint-Denis", "Argenteuil", "Créteil", "Bobigny"],
+                    "Lyon": ["Merkez", "Vénissieux", "Villeurbanne"],
+                    "Marseille": ["Merkez", "Aix-en-Provence", "Aubagne"],
+                    "Strasbourg": ["Merkez", "Hautepierre", "Neuhof"],
+                    "Lille": ["Merkez", "Roubaix", "Tourcoing"],
+                    "Toulouse": ["Merkez", "Mirail", "Blagnac"]
                 }
             },
             "Netherlands": {
                 label: "Hollanda",
                 cities: {
-                    "Amsterdam": ["Centrum", "Nieuw-West", "Oost", "Noord", "Zuid"],
-                    "Rotterdam": ["Centrum", "Delfshaven", "Feijenoord", "Charlois", "Noord"],
-                    "The Hague": ["Centrum", "Schilderswijk", "Laak", "Scheveningen"],
-                    "Utrecht": ["Centrum", "Kanaleneiland", "Overvecht", "Lombok"],
-                    "Eindhoven": ["Centrum", "Woensel", "Stratum", "Strijp"],
-                    "Tilburg": ["Centrum", "Noord", "West"],
-                    "Groningen": ["Centrum", "Paddepoel", "Vinkhuizen"],
-                    "Almere": ["Stad", "Haven", "Buiten"],
-                    "Breda": ["Centrum", "Hoge Vucht", "Princenhage"],
-                    "Nijmegen": ["Centrum", "Dukenburg", "Lindenholt"],
-                    "Enschede": ["Centrum", "Pathmos", "Deppenbroek"],
-                    "Haarlem": ["Centrum", "Schalkwijk", "Noord"],
-                    "Arnhem": ["Centrum", "Presikhaaf", "Malburgen"],
-                    "Deventer": ["Centrum", "Rivierenwijk", "Keizerslanden"]
+                    "Amsterdam": ["Merkez", "West", "Oost", "Noord", "Nieuw-West"],
+                    "Rotterdam": ["Merkez", "Zuid", "Delfshaven", "Charlois"],
+                    "Utrecht": ["Merkez", "Kanaleneiland", "Overvecht"],
+                    "The Hague": ["Merkez", "Schilderswijk", "Laak"],
+                    "Eindhoven": ["Merkez", "Woensel", "Gestel"]
                 }
             },
             "Belgium": {
                 label: "Belçika",
                 cities: {
-                    "Brussels": ["Schaerbeek", "Molenbeek", "Saint-Josse", "Ixelles", "Anderlecht"],
-                    "Antwerp": ["Centrum", "Borgerhout", "Deurne", "Hoboken", "Berchem"],
-                    "Ghent": ["Centrum", "Dampoort", "Brugse Poort", "Ledeberg"],
-                    "Charleroi": ["Centre", "Marchienne-au-Pont", "Gilly"],
-                    "Liège": ["Centre", "Outremeuse", "Saint-Léonard"],
-                    "Bruges": ["Centrum", "Sint-Kruis", "Assebroek"],
-                    "Namur": ["Centre", "Jambes", "Salzinnes"],
-                    "Leuven": ["Centrum", "Heverlee", "Kessel-Lo"],
-                    "Mons": ["Centre", "Jemappes"],
-                    "Hasselt": ["Centrum", "Runkst"],
-                    "Genk": ["Centrum", "Winterslag", "Waterschei"],
-                    "Mechelen": ["Centrum", "Nekkerspoel"]
+                    "Brussels": ["Schaerbeek", "Molenbeek", "Saint-Josse", "Anderlecht"],
+                    "Antwerp": ["Merkez", "Borgerhout", "Deurne", "Hoboken"],
+                    "Ghent": ["Merkez", "Dampoort", "Ledeberg"],
+                    "Liège": ["Merkez", "Herstal", "Seraing"]
                 }
             },
             "Austria": {
                 label: "Avusturya",
                 cities: {
-                    "Vienna": ["Innere Stadt", "Favoriten", "Ottakring", "Brigittenau", "Simmering", "Floridsdorf"],
-                    "Graz": ["Innere Stadt", "Gries", "Lend", "Jakomini"],
-                    "Linz": ["Innere Stadt", "Franckviertel", "Urfahr"],
-                    "Salzburg": ["Altstadt", "Lehen", "Schallmoos"],
-                    "Innsbruck": ["Innenstadt", "Pradl", "Wilten"],
-                    "Klagenfurt": ["Innere Stadt", "St. Ruprecht"],
-                    "Wels": ["Innenstadt", "Neustadt"],
-                    "Bregenz": ["Zentrum", "Vorkloster"],
-                    "St. Pölten": ["Zentrum", "Wagram"]
+                    "Vienna": ["Favoriten", "Ottakring", "Brigittenau", "Floridsdorf", "Simmering"],
+                    "Graz": ["Merkez", "Gries", "Lend"],
+                    "Linz": ["Merkez", "Franckviertel", "Bindermichl"],
+                    "Salzburg": ["Merkez", "Lehen", "Itzling"],
+                    "Innsbruck": ["Merkez", "Pradl", "Reichenau"]
                 }
             },
             "Switzerland": {
                 label: "İsviçre",
                 cities: {
-                    "Zurich": ["Altstadt", "Oerlikon", "Wiedikon", "Altstetten"],
-                    "Geneva": ["Centre", "Carouge", "Meyrin", "Vernier"],
-                    "Basel": ["Altstadt", "Kleinbasel", "Gundeldingen"],
-                    "Bern": ["Altstadt", "Bümpliz", "Breitenrain"],
-                    "Lausanne": ["Centre", "Renens", "Ouchy"],
-                    "Winterthur": ["Altstadt", "Töss", "Seen"],
-                    "Lucerne": ["Altstadt", "Emmenbrücke", "Kriens"],
-                    "St. Gallen": ["Zentrum", "Bruggen"],
-                    "Lugano": ["Centro", "Paradiso"],
-                    "Biel": ["Zentrum", "Madretsch"]
+                    "Zurich": ["Merkez", "Oerlikon", "Altstetten", "Winterthur"],
+                    "Basel": ["Merkez", "Kleinbasel", "Gundeldingen"],
+                    "Geneva": ["Merkez", "Meyrin", "Carouge"],
+                    "Bern": ["Merkez", "Bümpliz", "Köniz"]
                 }
             },
             "United States": {
                 label: "ABD",
                 cities: {
                     "New York": ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"],
-                    "Los Angeles": ["Downtown", "Anaheim", "Santa Monica", "Glendale"],
-                    "Chicago": ["Downtown", "Lincoln Park", "Bridgeview", "Hyde Park"],
-                    "Houston": ["Downtown", "Sugar Land", "Katy", "Midtown"],
-                    "Washington": ["Downtown", "Georgetown", "Arlington", "Fairfax"],
-                    "Dallas": ["Downtown", "Plano", "Richardson", "Irving"],
-                    "San Francisco": ["Downtown", "Oakland", "Fremont", "San Jose"],
-                    "Miami": ["Downtown", "Miami Beach", "Fort Lauderdale"],
-                    "Boston": ["Downtown", "Cambridge", "Somerville"],
-                    "Philadelphia": ["Center City", "Upper Darby", "Northeast"],
-                    "Detroit": ["Downtown", "Dearborn", "Hamtramck"],
-                    "Atlanta": ["Downtown", "Midtown", "Alpharetta"],
-                    "Seattle": ["Downtown", "Bellevue", "Redmond"],
-                    "Denver": ["Downtown", "Aurora", "Boulder"],
-                    "Phoenix": ["Downtown", "Tempe", "Scottsdale"],
-                    "Paterson": ["Downtown", "South Paterson", "Clifton"]
+                    "New Jersey": ["Paterson", "Clifton", "Newark", "Jersey City"],
+                    "Chicago": ["Merkez", "Bridgeview", "Skokie", "Naperville"],
+                    "Los Angeles": ["Merkez", "Anaheim", "Pasadena", "Irvine"],
+                    "Washington": ["Merkez", "Fairfax", "Silver Spring"],
+                    "Houston": ["Merkez", "Sugar Land", "Katy"],
+                    "Detroit": ["Dearborn", "Merkez", "Hamtramck"]
                 }
             },
             "Canada": {
                 label: "Kanada",
                 cities: {
-                    "Toronto": ["Downtown", "Mississauga", "Scarborough", "North York", "Brampton"],
-                    "Montreal": ["Ville-Marie", "Laval", "Saint-Laurent", "Longueuil"],
-                    "Vancouver": ["Downtown", "Surrey", "Burnaby", "Richmond"],
-                    "Calgary": ["Downtown", "Northeast", "Southwest"],
-                    "Edmonton": ["Downtown", "Mill Woods", "West End"],
-                    "Ottawa": ["Downtown", "Nepean", "Kanata"],
-                    "Winnipeg": ["Downtown", "St. Vital"],
-                    "Quebec City": ["Old Quebec", "Sainte-Foy"],
-                    "Hamilton": ["Downtown", "Mountain"],
-                    "Halifax": ["Downtown", "Dartmouth"]
+                    "Toronto": ["Merkez", "Mississauga", "Scarborough", "North York", "Brampton"],
+                    "Montreal": ["Merkez", "Laval", "Saint-Laurent"],
+                    "Vancouver": ["Merkez", "Surrey", "Burnaby"],
+                    "Ottawa": ["Merkez", "Nepean", "Kanata"],
+                    "Calgary": ["Merkez", "Northeast", "Southwest"]
                 }
             },
             "Saudi Arabia": {
                 label: "Suudi Arabistan",
                 cities: {
-                    "Makkah": ["Al Haram", "Aziziyah", "Shisha", "Al Awali"],
-                    "Madinah": ["Al Haram", "Quba", "Awali", "Uhud"],
-                    "Riyadh": ["Al Olaya", "Al Malaz", "Diriyah", "Al Nakheel"],
-                    "Jeddah": ["Al Balad", "Al Hamra", "Obhur", "Al Rawdah"],
-                    "Dammam": ["Al Faisaliyah", "Al Shati", "Al Khobar"],
-                    "Taif": ["City Centre", "Al Hada", "Shifa"],
-                    "Tabuk": ["City Centre", "Al Muruj"],
-                    "Abha": ["City Centre", "Al Manhal"]
+                    "Makkah": ["Mekke Merkez", "Aziziyah", "Shisha"],
+                    "Madinah": ["Medine Merkez", "Quba", "Awali"],
+                    "Riyadh": ["Riyad Merkez", "Olaya", "Malaz"],
+                    "Jeddah": ["Cidde Merkez", "Al-Balad", "Al-Hamra"]
                 }
             },
             "United Arab Emirates": {
                 label: "Birleşik Arap Emirlikleri",
                 cities: {
-                    "Dubai": ["Deira", "Downtown", "Jumeirah", "Dubai Marina", "Bur Dubai"],
-                    "Abu Dhabi": ["Al Zahiyah", "Khalifa City", "Al Reem", "Yas Island"],
-                    "Sharjah": ["Al Majaz", "Al Nahda", "Al Khan"],
-                    "Ajman": ["Al Nuaimiya", "Al Rashidiya"],
-                    "Al Ain": ["Central District", "Al Jimi"],
-                    "Ras Al Khaimah": ["Al Nakheel", "Al Hamra"],
-                    "Fujairah": ["City Centre", "Dibba"]
+                    "Dubai": ["Deira", "Bur Dubai", "Jumeirah", "Marina"],
+                    "Abu Dhabi": ["Merkez", "Al Ain", "Khalifa City"],
+                    "Sharjah": ["Merkez", "Al Majaz", "Al Nahda"]
                 }
             },
             "Qatar": {
                 label: "Katar",
                 cities: {
-                    "Doha": ["West Bay", "Al Sadd", "Lusail", "Msheireb"],
-                    "Al Rayyan": ["Education City", "Al Gharrafa"],
-                    "Al Wakrah": ["Al Wakrah Centre", "Al Wukair"],
-                    "Al Khor": ["Al Khor Centre"]
+                    "Doha": ["Merkez", "West Bay", "Al Sadd", "Al Wakrah"]
                 }
             },
             "Azerbaijan": {
                 label: "Azerbaycan",
                 cities: {
-                    "Baku": ["Səbail", "Nəsimi", "Yasamal", "Nərimanov", "Xətai"],
-                    "Ganja": ["Kəpəz", "Nizami"],
-                    "Sumqayit": ["Mərkəz", "Corat"],
-                    "Mingachevir": ["Mərkəz"],
-                    "Lankaran": ["Mərkəz"],
-                    "Nakhchivan": ["Mərkəz"],
-                    "Shaki": ["Mərkəz"],
-                    "Quba": ["Mərkəz"]
+                    "Baku": ["Nesimi", "Yasamal", "Sebail", "Nerimanov"],
+                    "Ganja": ["Merkez", "Kepez", "Nizami"],
+                    "Sumqayit": ["Merkez"]
+                }
+            },
+            "Cyprus": {
+                label: "KKTC (Kıbrıs)",
+                cities: {
+                    "Nicosia": ["Lefkoşa Merkez", "Gönyeli", "Hamitköy"],
+                    "Kyrenia": ["Girne Merkez", "Alsancak", "Lapta"],
+                    "Famagusta": ["Gazimağusa Merkez", "İskele"]
                 }
             },
             "Bosnia and Herzegovina": {
                 label: "Bosna-Hersek",
                 cities: {
-                    "Sarajevo": ["Stari Grad", "Centar", "Ilidža", "Novo Sarajevo"],
-                    "Mostar": ["Stari Grad", "Centar"],
-                    "Banja Luka": ["Centar", "Borik"],
-                    "Tuzla": ["Centar", "Slatina"],
-                    "Zenica": ["Centar", "Crkvice"],
-                    "Bihać": ["Centar"],
-                    "Travnik": ["Centar"]
-                }
-            },
-            "Italy": {
-                label: "İtalya",
-                cities: {
-                    "Rome": ["Centro Storico", "Trastevere", "EUR"],
-                    "Milan": ["Centro", "Navigli", "Brera"],
-                    "Naples": ["Centro Storico", "Vomero"],
-                    "Turin": ["Centro", "San Salvario"],
-                    "Florence": ["Centro", "Oltrarno"],
-                    "Venice": ["San Marco", "Mestre"],
-                    "Bologna": ["Centro", "San Donato"],
-                    "Palermo": ["Centro", "Mondello"]
-                }
-            },
-            "Spain": {
-                label: "İspanya",
-                cities: {
-                    "Madrid": ["Centro", "Lavapiés", "Salamanca"],
-                    "Barcelona": ["Ciutat Vella", "Eixample", "Raval"],
-                    "Valencia": ["Ciutat Vella", "Ruzafa"],
-                    "Seville": ["Centro", "Triana"],
-                    "Malaga": ["Centro", "Teatinos"],
-                    "Granada": ["Albaicín", "Centro"],
-                    "Bilbao": ["Casco Viejo", "Abando"]
-                }
-            },
-            "Sweden": {
-                label: "İsveç",
-                cities: {
-                    "Stockholm": ["Norrmalm", "Södermalm", "Kista", "Botkyrka"],
-                    "Gothenburg": ["Centrum", "Angered", "Hisingen"],
-                    "Malmö": ["Centrum", "Rosengård", "Möllevången"],
-                    "Uppsala": ["Centrum", "Gottsunda"],
-                    "Västerås": ["Centrum"]
-                }
-            },
-            "Norway": {
-                label: "Norveç",
-                cities: {
-                    "Oslo": ["Sentrum", "Grønland", "Grünerløkka", "Stovner"],
-                    "Bergen": ["Sentrum", "Årstad"],
-                    "Trondheim": ["Midtbyen", "Lerkendal"],
-                    "Stavanger": ["Sentrum", "Hundvåg"],
-                    "Drammen": ["Sentrum", "Strømsø"]
-                }
-            },
-            "Denmark": {
-                label: "Danimarka",
-                cities: {
-                    "Copenhagen": ["Indre By", "Nørrebro", "Vesterbro", "Ishøj"],
-                    "Aarhus": ["Midtbyen", "Brabrand"],
-                    "Odense": ["Centrum", "Vollsmose"],
-                    "Aalborg": ["Centrum"]
+                    "Sarajevo": ["Stari Grad", "Centar", "Ilidža"],
+                    "Mostar": ["Merkez"],
+                    "Tuzla": ["Merkez"]
                 }
             },
             "Egypt": {
                 label: "Mısır",
                 cities: {
-                    "Cairo": ["Zamalek", "Nasr City", "Maadi", "Heliopolis"],
-                    "Alexandria": ["Montaza", "Sidi Gaber", "Smouha"],
-                    "Giza": ["Dokki", "Mohandessin", "6th of October"],
-                    "Luxor": ["East Bank", "West Bank"],
-                    "Aswan": ["City Centre"],
-                    "Sharm El Sheikh": ["Naama Bay", "Old Market"]
-                }
-            },
-            "Indonesia": {
-                label: "Endonezya",
-                cities: {
-                    "Jakarta": ["Central Jakarta", "South Jakarta", "West Jakarta"],
-                    "Surabaya": ["Central Surabaya", "East Surabaya"],
-                    "Bandung": ["Bandung Wetan", "Coblong"],
-                    "Medan": ["Medan Kota", "Medan Baru"],
-                    "Yogyakarta": ["Malioboro", "Sleman"]
-                }
-            },
-            "Malaysia": {
-                label: "Malezya",
-                cities: {
-                    "Kuala Lumpur": ["City Centre", "Bukit Bintang", "Bangsar", "Putrajaya"],
-                    "George Town": ["Penang Central", "Bayan Lepas"],
-                    "Johor Bahru": ["City Centre", "Skudai"],
-                    "Shah Alam": ["Section 7", "Section 14"],
-                    "Malacca": ["Central Malacca"]
-                }
-            },
-            "Russia": {
-                label: "Rusya",
-                cities: {
-                    "Moscow": ["Tverskoy", "Arbat", "Zamoskvorechye"],
-                    "Saint Petersburg": ["Tsentralny", "Petrogradsky"],
-                    "Kazan": ["Vakhitovsky", "Novo-Savinovsky"],
-                    "Ufa": ["Kirovsky", "Sovetsky"],
-                    "Grozny": ["Akhmatovsky", "Sheikh-Mansurovsky"],
-                    "Makhachkala": ["Sovetsky", "Leninsky"]
+                    "Cairo": ["Merkez", "Nasr City", "Giza", "Maadi"],
+                    "Alexandria": ["Merkez", "Montaza", "Sidi Gaber"]
                 }
             },
             "Australia": {
                 label: "Avustralya",
                 cities: {
-                    "Sydney": ["CBD", "Auburn", "Parramatta", "Lakemba", "Bankstown"],
-                    "Melbourne": ["CBD", "Broadmeadows", "Coburg", "Dandenong", "Craigieburn"],
-                    "Brisbane": ["CBD", "Kuraby", "Logan"],
-                    "Perth": ["CBD", "Thornlie", "Mirrabooka"],
-                    "Adelaide": ["CBD", "Marion"],
-                    "Canberra": ["Civic", "Belconnen"]
+                    "Sydney": ["Merkez", "Auburn", "Lakemba", "Parramatta"],
+                    "Melbourne": ["Merkez", "Broadmeadows", "Coburg", "Dandenong"]
                 }
             },
             "Japan": {
                 label: "Japonya",
                 cities: {
-                    "Tokyo": ["Shibuya", "Shinjuku", "Minato", "Yoyogi"],
-                    "Osaka": ["Namba", "Umeda", "Tennoji"],
-                    "Yokohama": ["Naka", "Nishi"],
-                    "Nagoya": ["Naka", "Nakamura"],
-                    "Kyoto": ["Nakagyo", "Shimogyo"],
-                    "Sapporo": ["Chuo", "Kita"],
-                    "Fukuoka": ["Hakata", "Chuo"]
+                    "Tokyo": ["Shibuya", "Shinjuku", "Minato", "Setagaya"],
+                    "Osaka": ["Merkez", "Namba", "Umeda"]
+                }
+            },
+            "Italy": {
+                label: "İtalya",
+                cities: {
+                    "Rome": ["Merkez", "Prati", "Eur"],
+                    "Milan": ["Merkez", "Sesto San Giovanni", "Navigli"],
+                    "Turin": ["Merkez", "San Salvario"]
+                }
+            },
+            "Spain": {
+                label: "İspanya",
+                cities: {
+                    "Madrid": ["Merkez", "Tetuán", "Lavapiés"],
+                    "Barcelona": ["Merkez", "El Raval", "Eixample"],
+                    "Granada": ["Merkez", "Albaicín"]
+                }
+            },
+            "Sweden": {
+                label: "İsveç",
+                cities: {
+                    "Stockholm": ["Merkez", "Kista", "Fittja"],
+                    "Gothenburg": ["Merkez", "Angered"],
+                    "Malmö": ["Merkez", "Rosengård"]
+                }
+            },
+            "Norway": {
+                label: "Norveç",
+                cities: {
+                    "Oslo": ["Merkez", "Grønland", "Stovner"],
+                    "Bergen": ["Merkez"]
+                }
+            },
+            "Denmark": {
+                label: "Danimarka",
+                cities: {
+                    "Copenhagen": ["Merkez", "Nørrebro", "Valby"],
+                    "Aarhus": ["Merkez", "Brabrand"]
+                }
+            },
+            "Indonesia": {
+                label: "Endonezya",
+                cities: {
+                    "Jakarta": ["Merkez", "South Jakarta", "East Jakarta"],
+                    "Surabaya": ["Merkez"]
+                }
+            },
+            "Malaysia": {
+                label: "Malezya",
+                cities: {
+                    "Kuala Lumpur": ["Merkez", "Bukit Bintang", "Putrajaya"],
+                    "Penang": ["George Town"]
+                }
+            },
+            "Russia": {
+                label: "Rusya",
+                cities: {
+                    "Moscow": ["Merkez", "Arbat", "Tverskoy"],
+                    "Kazan": ["Merkez", "Vakhitovsky"]
                 }
             }
         };
 
+        // ==========================================
+        // 2. SABİTLER VE UYGULAMA DURUMU (STATE)
+        // ==========================================
         const MONTH_NAMES_TR = [
             "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
             "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
@@ -1051,42 +919,99 @@
             "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
         ];
 
-        // ==========================================
-        // 2. UYGULAMA DURUMU (STATE)
-        // ==========================================
-        let savedLocation = {
-            country: "Turkey",
-            city: "Kocaeli",
-            district: "İzmit"
-        };
+        const STORAGE_LOC_KEY = "imsakiye2027_location_v1";
+        const STORAGE_NOTIF_KEY = "imsakiye2027_notif_v2";
+
+        let savedLocation = { country: "Turkey", city: "Kocaeli", district: "İzmit" };
         let notifSettings = {
-            imsakEnabled: true,
+            imsakEnabled: false,
             imsakOffset: 0,
             imsakSound: "davul",
-            iftarEnabled: true,
-            iftarSound: "ezan"
+            iftarEnabled: false,
+            iftarSound: "AksamEzani"
         };
-        let ramadanDays = [];
-        let todayTimings = null;
+
         let activeDate = new Date();
+        let todayTimings = null;
+        let ramadanDays = [];
         let countdownInterval = null;
         let currentNextPrayerKey = null;
-        let lastTriggeredAlarmKey = "";
+        let lastTriggeredAlarmKey = null;
 
         // ==========================================
-        // 3. BAŞLATMA
+        // 3. AYAR YÜKLEME / KAYDETME
         // ==========================================
-        document.addEventListener("DOMContentLoaded", () => {
-            if (window.lucide) lucide.createIcons();
-            createStars();
-            loadSavedLocation();
-            loadNotifSettings();
-            initDropdowns();
-            setupTabs();
-            setupEventListeners();
-            loadAllData(savedLocation.country, savedLocation.city, savedLocation.district);
-        });
+        function loadSavedSettings() {
+            try {
+                const rawLoc = localStorage.getItem(STORAGE_LOC_KEY);
+                if (rawLoc) {
+                    const parsed = JSON.parse(rawLoc);
+                    if (parsed.country && WORLD_LOCATIONS[parsed.country]) {
+                        savedLocation = parsed;
+                    }
+                }
+            } catch (e) {}
 
+            try {
+                const rawNotif = localStorage.getItem(STORAGE_NOTIF_KEY);
+                if (rawNotif) {
+                    notifSettings = { ...notifSettings, ...JSON.parse(rawNotif) };
+                }
+            } catch (e) {}
+
+            updateLocationHeader();
+            applyNotifSettingsToUI();
+        }
+
+        function saveLocation(country, city, district) {
+            savedLocation = { country, city, district };
+            try {
+                localStorage.setItem(STORAGE_LOC_KEY, JSON.stringify(savedLocation));
+            } catch (e) {}
+            updateLocationHeader();
+        }
+
+        function updateLocationHeader() {
+            const countryLabel = WORLD_LOCATIONS[savedLocation.country]?.label || savedLocation.country;
+            const locEl = document.getElementById("activeLocationLabel");
+            if (locEl) locEl.textContent = `${savedLocation.district}, ${savedLocation.city} • ${countryLabel}`;
+            const bayramNote = document.getElementById("bayramLocationNote");
+            if (bayramNote) {
+                bayramNote.textContent = `${savedLocation.district}, ${savedLocation.city} için tahmini bayram namazı saati (Güneş doğuşundan ~42 dk sonra)`;
+            }
+        }
+
+        function applyNotifSettingsToUI() {
+            const imsakEn = document.getElementById("imsakNotifEnabled");
+            const imsakOff = document.getElementById("imsakOffsetSelect");
+            const imsakSnd = document.getElementById("imsakSoundSelect");
+            const iftarEn = document.getElementById("iftarNotifEnabled");
+            const iftarSnd = document.getElementById("iftarSoundSelect");
+
+            if (imsakEn) imsakEn.checked = !!notifSettings.imsakEnabled;
+            if (imsakOff) imsakOff.value = String(notifSettings.imsakOffset ?? 0);
+            if (imsakSnd) imsakSnd.value = notifSettings.imsakSound || "davul";
+            if (iftarEn) iftarEn.checked = !!notifSettings.iftarEnabled;
+            if (iftarSnd) iftarSnd.value = notifSettings.iftarSound || "AksamEzani";
+            toggleCustomAudioBoxes();
+        }
+
+        function saveNotifSettings() {
+            notifSettings = {
+                imsakEnabled: !!document.getElementById("imsakNotifEnabled")?.checked,
+                imsakOffset: parseInt(document.getElementById("imsakOffsetSelect")?.value || "0", 10),
+                imsakSound: document.getElementById("imsakSoundSelect")?.value || "davul",
+                iftarEnabled: !!document.getElementById("iftarNotifEnabled")?.checked,
+                iftarSound: document.getElementById("iftarSoundSelect")?.value || "AksamEzani"
+            };
+            try {
+                localStorage.setItem(STORAGE_NOTIF_KEY, JSON.stringify(notifSettings));
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 4. ARKA PLAN YILDIZLARI VE BAŞLATMA
+        // ==========================================
         function createStars() {
             const container = document.getElementById("starsContainer");
             if (!container) return;
@@ -1094,11 +1019,11 @@
             for (let i = 0; i < 65; i++) {
                 const s = document.createElement("div");
                 s.className = "star";
-                const size = (Math.random() * 2.2 + 0.8).toFixed(1);
+                const size = (Math.random() * 2.2 + 1).toFixed(1);
                 s.style.width = `${size}px`;
                 s.style.height = `${size}px`;
-                s.style.top = `${(Math.random() * 75).toFixed(1)}%`;
-                s.style.left = `${(Math.random() * 100).toFixed(1)}%`;
+                s.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+                s.style.top = `${(Math.random() * 68).toFixed(2)}%`;
                 s.style.setProperty("--dur", `${(Math.random() * 4 + 2.5).toFixed(1)}s`);
                 s.style.setProperty("--delay", `${(Math.random() * 4).toFixed(1)}s`);
                 frag.appendChild(s);
@@ -1106,97 +1031,33 @@
             container.appendChild(frag);
         }
 
-        // ==========================================
-        // 4. KAYITLI KONUM VE BİLDİRİM AYARLARI
-        // ==========================================
-        function loadSavedLocation() {
-            try {
-                const raw = localStorage.getItem("imsakiye_loc_v1");
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (parsed.country && WORLD_LOCATIONS[parsed.country]) {
-                        savedLocation = parsed;
-                    }
-                }
-            } catch (e) {}
-            updateLocationHeader();
-        }
-
-        function saveLocation(country, city, district) {
-            savedLocation = { country, city, district };
-            try {
-                localStorage.setItem("imsakiye_loc_v1", JSON.stringify(savedLocation));
-            } catch (e) {}
-            updateLocationHeader();
-        }
-
-        function updateLocationHeader() {
-            const cLabel = WORLD_LOCATIONS[savedLocation.country]?.label || savedLocation.country;
-            const labelEl = document.getElementById("activeLocationLabel");
-            if (labelEl) {
-                labelEl.textContent = `${savedLocation.district}, ${savedLocation.city} • ${cLabel}`;
-            }
-            const bayramNote = document.getElementById("bayramLocationNote");
-            if (bayramNote) {
-                bayramNote.textContent = `${savedLocation.district}, ${savedLocation.city} için tahmini bayram namazı saati (Güneş doğuşundan ~42 dk sonra)`;
-            }
-        }
-
-        function loadNotifSettings() {
-            try {
-                const raw = localStorage.getItem("imsakiye_notif_v1");
-                if (raw) {
-                    notifSettings = { ...notifSettings, ...JSON.parse(raw) };
-                }
-            } catch (e) {}
-            const ie = document.getElementById("imsakNotifEnabled");
-            const io = document.getElementById("imsakOffsetSelect");
-            const is = document.getElementById("imsakSoundSelect");
-            const fe = document.getElementById("iftarNotifEnabled");
-            const fs = document.getElementById("iftarSoundSelect");
-            if (ie) ie.checked = notifSettings.imsakEnabled;
-            if (io) io.value = String(notifSettings.imsakOffset);
-            if (is) is.value = notifSettings.imsakSound;
-            if (fe) fe.checked = notifSettings.iftarEnabled;
-            if (fs) fs.value = notifSettings.iftarSound;
-            toggleCustomAudioBoxes();
+        window.addEventListener("DOMContentLoaded", () => {
+            createStars();
+            loadSavedSettings();
+            initDropdowns();
+            setupEventListeners();
+            setupTabs();
             refreshCustomAudioLabels();
-        }
-
-        function saveNotifSettings() {
-            const ie = document.getElementById("imsakNotifEnabled");
-            const io = document.getElementById("imsakOffsetSelect");
-            const is = document.getElementById("imsakSoundSelect");
-            const fe = document.getElementById("iftarNotifEnabled");
-            const fs = document.getElementById("iftarSoundSelect");
-            notifSettings = {
-                imsakEnabled: ie ? ie.checked : true,
-                imsakOffset: io ? parseInt(io.value, 10) || 0 : 0,
-                imsakSound: is ? is.value : "davul",
-                iftarEnabled: fe ? fe.checked : true,
-                iftarSound: fs ? fs.value : "ezan"
-            };
-            try {
-                localStorage.setItem("imsakiye_notif_v1", JSON.stringify(notifSettings));
-            } catch (e) {}
-        }
+            if (window.lucide) lucide.createIcons();
+            loadAllData(savedLocation.country, savedLocation.city, savedLocation.district);
+        });
 
         // ==========================================
-        // 5. GERÇEK MP3 + INDEXEDDB + YEDEK SES MOTORU
+        // 5. GERÇEK MP3 + INDEXEDDB SES MOTORU
         // ==========================================
         let currentAudioEl = null;
         let currentAudioUrl = null;
 
-        // Tarayıcıda büyük MP3 dosyalarını kalıcı saklamak için IndexedDB yardımcısı
         const AudioStore = {
-            dbName: "ImsakiyeAudioDB",
+            dbName: "imsakiye2027_audio_db",
             storeName: "sounds",
             open() {
                 return new Promise((resolve, reject) => {
                     const req = indexedDB.open(this.dbName, 1);
-                    req.onupgradeneeded = () => {
-                        if (!req.result.objectStoreNames.contains(this.storeName)) {
-                            req.result.createObjectStore(this.storeName);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(this.storeName)) {
+                            db.createObjectStore(this.storeName);
                         }
                     };
                     req.onsuccess = () => resolve(req.result);
@@ -1280,97 +1141,46 @@
                         return;
                     }
                 } catch (e) {
-                    console.warn("Özel ses çalınamadı, yedek sese geçiliyor:", e);
-                    playSynthSound("zil");
+                    showAlarmToast("Ses Çalınamadı", "Seçilen MP3 dosyası oynatılamadı.");
+                    stopAlarmSound();
                     return;
                 }
             }
 
-            // 2. GitHub / sunucu üzerindeki gerçek MP3 dosyasını (sesler/*.mp3) dene
-            const mp3Path = `./sesler/${type}.mp3`;
-            try {
+            // 2. Doğrudan GitHub / sunucudaki MP3 dosyasını çal (önce sesler/ klasörü, yoksa ana dizin)
+            const fileName = `${type}.mp3`;
+            const candidatePaths = [`./sesler/${fileName}`, `./${fileName}`];
+            let attempt = 0;
+
+            const tryPlayCandidate = () => {
+                const mp3Path = candidatePaths[attempt];
                 const audio = new Audio(mp3Path);
                 currentAudioEl = audio;
                 audio.onended = () => stopAlarmSound();
+                audio.onerror = () => {
+                    attempt++;
+                    if (attempt < candidatePaths.length) {
+                        tryPlayCandidate();
+                    } else {
+                        stopAlarmSound();
+                        showAlarmToast("Ses Dosyası Bulunamadı", `Lütfen GitHub deponuza "${fileName}" dosyasını (ana dizine veya sesler/ klasörüne) yükleyin.`);
+                    }
+                };
                 setStopButtonsVisible(true);
-                await audio.play();
-                return;
-            } catch (e) {
-                // MP3 dosyası henüz eklenmediyse dahili sentetik sese sorunsuz düş
-                stopAlarmSound();
-                playSynthSound(type);
-            }
-        }
 
-        function playSynthSound(type) {
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                const ctx = new AudioCtx();
-                const now = ctx.currentTime;
+                audio.play().catch((err) => {
+                    console.warn("MP3 oynatma hatası:", err);
+                    attempt++;
+                    if (attempt < candidatePaths.length) {
+                        tryPlayCandidate();
+                    } else {
+                        stopAlarmSound();
+                        showAlarmToast("Ses Dosyası Çalınamadı", `"${fileName}" dosyası eksik olabilir veya tarayıcı izni gerekiyor.`);
+                    }
+                });
+            };
 
-                if (type === "davul") {
-                    const beats = [0, 0.28, 0.52, 0.85, 1.12];
-                    beats.forEach((b, i) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = "triangle";
-                        osc.frequency.setValueAtTime(i % 2 === 0 ? 115 : 85, now + b);
-                        osc.frequency.exponentialRampToValueAtTime(42, now + b + 0.22);
-                        gain.gain.setValueAtTime(0.55, now + b);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + b + 0.24);
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(now + b);
-                        osc.stop(now + b + 0.25);
-                    });
-                } else if (type === "sela") {
-                    const notes = [293.66, 329.63, 392.0, 329.63, 293.66];
-                    notes.forEach((freq, i) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = "sine";
-                        osc.frequency.setValueAtTime(freq, now + i * 0.42);
-                        gain.gain.setValueAtTime(0.001, now + i * 0.42);
-                        gain.gain.linearRampToValueAtTime(0.22, now + i * 0.42 + 0.08);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.42 + 0.4);
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(now + i * 0.42);
-                        osc.stop(now + i * 0.42 + 0.42);
-                    });
-                } else if (type === "ezan") {
-                    const notes = [330, 370, 440, 415, 370, 330];
-                    notes.forEach((freq, i) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = "sine";
-                        osc.frequency.setValueAtTime(freq, now + i * 0.36);
-                        gain.gain.setValueAtTime(0.001, now + i * 0.36);
-                        gain.gain.linearRampToValueAtTime(0.24, now + i * 0.36 + 0.07);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.36 + 0.34);
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(now + i * 0.36);
-                        osc.stop(now + i * 0.36 + 0.36);
-                    });
-                } else {
-                    const notes = [880, 1174.66];
-                    notes.forEach((freq, i) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = "sine";
-                        osc.frequency.setValueAtTime(freq, now + i * 0.25);
-                        gain.gain.setValueAtTime(0.25, now + i * 0.25);
-                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.25 + 0.35);
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(now + i * 0.25);
-                        osc.stop(now + i * 0.25 + 0.36);
-                    });
-                }
-            } catch (e) {
-                console.warn("Ses çalınamadı:", e);
-            }
+            tryPlayCandidate();
         }
 
         function showAlarmToast(title, text) {

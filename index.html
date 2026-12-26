@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>İmsakiye</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Amiri', 'Georgia', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+                    },
+                    colors: {
+                        ramadan: {
+                            950: '#040b16',
+                            900: '#081426',
+                            800: '#0e223d',
+                            gold: '#d4af37',
+                            goldLight: '#f4d676',
+                            goldDark: '#a67c1e'
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+        body {
+            background: radial-gradient(circle at 50% 0%, #102a45 0%, #071526 48%, #030912 100%);
+            min-height: 100vh;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(8, 20, 38, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .glass-card {
+            background: rgba(12, 29, 52, 0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .prayer-card-active {
+            background: linear-gradient(145deg, rgba(212, 175, 55, 0.22), rgba(14, 34, 61, 0.85));
+            border: 1px solid rgba(244, 214, 118, 0.65);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.9); }
+            50% { opacity: 0.9; transform: scale(1.15); }
+        }
+        .star {
+            position: absolute;
+            border-radius: 9999px;
+            background: #fef3c7;
+            animation: twinkle var(--dur, 4s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2.5deg); }
+            50% { transform: rotate(2.5deg); }
+        }
+        .lantern-sway {
+            transform-origin: top center;
+            animation: sway 6s ease-in-out infinite;
+        }
+        .lantern-sway-delayed {
+            transform-origin: top center;
+            animation: sway 7.5s ease-in-out infinite;
+            animation-delay: -2.2s;
+        }
+        @media print {
+            body { background: #ffffff !important; color: #111827 !important; }
+            .no-print { display: none !important; }
+            .glass-panel { background: #ffffff !important; border: 1px solid #d1d5db !important; box-shadow: none !important; }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased relative selection:bg-ramadan-gold/30 selection:text-ramadan-goldLight">
+
+    <!-- Arka Plan: Ramazan Atmosferi -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 no-print" aria-hidden="true">
+        <div id="starsContainer" class="absolute inset-0"></div>
+
+        <!-- İslami Geometrik Yıldız Rozetleri -->
+        <svg class="absolute -left-24 top-1/4 w-80 h-80 text-ramadan-gold opacity-[0.06]" viewBox="0 0 200 200" fill="none">
+            <g stroke="currentColor" stroke-width="1">
+                <polygon points="100,10 123,55 173,55 135,88 150,138 100,110 50,138 65,88 27,55 77,55" />
+                <circle cx="100" cy="100" r="88" stroke-dasharray="4 4" />
+                <circle cx="100" cy="100" r="62" />
+                <rect x="48" y="48" width="104" height="104" transform="rotate(45 100 100)" />
+                <rect x="48" y="48" width="104" height="104" />
+            </g>
+        </svg>
+        <svg class="absolute -right-24 top-1/3 w-96 h-96 text-ramadan-gold opacity-[0.06]" viewBox="0 0 200 200" fill="none">
+            <g stroke="currentColor" stroke-width="1">
+                <polygon points="100,10 123,55 173,55 135,88 150,138 100,110 50,138 65,88 27,55 77,55" />
+                <circle cx="100" cy="100" r="90" stroke-dasharray="3 5" />
+                <circle cx="100" cy="100" r="58" />
+                <rect x="45" y="45" width="110" height="110" transform="rotate(45 100 100)" />
+                <rect x="45" y="45" width="110" height="110" />
+            </g>
+        </svg>
+
+        <!-- Üst Sağ Hilal ve Işık Halesi -->
+        <div class="absolute top-6 right-8 sm:right-20 opacity-30">
+            <div class="w-28 h-28 rounded-full bg-ramadan-gold/20 blur-2xl absolute -inset-4"></div>
+            <svg class="w-20 h-20 text-ramadan-goldLight relative" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M62 12C40 16 24 35 24 58c0 22 18 40 40 40 10 0 19-4 26-10-5 2-11 3-17 3-20 0-36-16-36-36 0-17 11-31 25-43z" />
+            </svg>
+        </div>
+
+        <!-- Sol Üst Sarkan Osmanlı Kandili -->
+        <div class="hidden sm:block absolute top-0 left-8 lg:left-16 opacity-35 lantern-sway">
+            <svg width="64" height="210" viewBox="0 0 64 210" fill="none">
+                <line x1="32" y1="0" x2="32" y2="95" stroke="#d4af37" stroke-width="1.5" />
+                <path d="M22 95 H42 L48 112 H16 L22 95 Z" fill="#d4af37" fill-opacity="0.35" stroke="#f4d676" stroke-width="1.2" />
+                <path d="M16 112 H48 L44 162 H20 L16 112 Z" fill="url(#lanternGlow)" stroke="#f4d676" stroke-width="1.2" />
+                <path d="M20 162 H44 L36 178 H28 L20 162 Z" fill="#d4af37" fill-opacity="0.4" stroke="#f4d676" stroke-width="1.2" />
+                <line x1="32" y1="178" x2="32" y2="198" stroke="#f4d676" stroke-width="1.2" />
+                <circle cx="32" cy="201" r="3" fill="#f4d676" />
+                <defs>
+                    <radialGradient id="lanternGlow" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.85" />
+                        <stop offset="100%" stop-color="#d4af37" stop-opacity="0.15" />
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- Sağ Üst Sarkan Osmanlı Kandili -->
+        <div class="hidden md:block absolute top-0 right-10 lg:right-24 opacity-30 lantern-sway-delayed">
+            <svg width="56" height="180" viewBox="0 0 64 210" fill="none">
+                <line x1="32" y1="0" x2="32" y2="80" stroke="#d4af37" stroke-width="1.5" />
+                <path d="M22 80 H42 L48 97 H16 L22 80 Z" fill="#d4af37" fill-opacity="0.35" stroke="#f4d676" stroke-width="1.2" />
+                <path d="M16 97 H48 L44 147 H20 L16 97 Z" fill="url(#lanternGlow2)" stroke="#f4d676" stroke-width="1.2" />
+                <path d="M20 147 H44 L36 163 H28 L20 147 Z" fill="#d4af37" fill-opacity="0.4" stroke="#f4d676" stroke-width="1.2" />
+                <circle cx="32" cy="176" r="3" fill="#f4d676" />
+                <defs>
+                    <radialGradient id="lanternGlow2" cx="50%" cy="50%" r="55%">
+                        <stop offset="0%" stop-color="#fef08a" stop-opacity="0.8" />
+                        <stop offset="100%" stop-color="#d4af37" stop-opacity="0.15" />
+                    </radialGradient>
+                </defs>
+            </svg>
+        </div>
+
+        <!-- Alt Kısım: Katmanlı Cami Silüeti -->
+        <svg class="absolute bottom-0 left-0 w-full h-36 sm:h-48 opacity-25" preserveAspectRatio="none" viewBox="0 0 1440 220" fill="none">
+            <path d="M0 220 V175 H90 V140 C90 120 130 120 130 140 V175 H180 V95 L188 60 L196 95 V175 H250 C260 125 320 105 360 105 C400 105 460 125 470 175 H530 V85 L538 48 L546 85 V175 H650 C670 110 740 82 800 82 C860 82 930 110 950 175 H1020 V90 L1028 52 L1036 90 V175 H1140 C1155 130 1205 115 1240 115 C1275 115 1325 130 1340 175 H1440 V220 H0 Z" fill="#040d1a" />
+            <path d="M0 220 V190 H140 V155 C140 138 185 138 185 155 V190 H310 V120 L317 90 L324 120 V190 H420 C445 140 500 125 545 125 C590 125 645 140 670 190 H780 V110 L787 76 L794 110 V190 H910 C930 148 985 135 1030 135 C1075 135 1130 148 1150 190 H1280 V125 L1287 95 L1294 125 V190 H1440 V220 H0 Z" fill="#020710" />
+        </svg>
+    </div>
+
+    <!-- Ana İçerik -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 py-3 sm:py-8 flex flex-col min-h-screen">
+
+        <!-- Üst Bar -->
+        <header class="flex items-center justify-between gap-3 mb-4 sm:mb-6 no-print">
+            <div>
+                <div class="flex items-center gap-2 text-ramadan-goldLight">
+                    <i data-lucide="moon-star" class="w-5 h-5 text-ramadan-gold"></i>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-ramadan-goldLight/90">Hicri 1448 • 2027</span>
+                </div>
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide mt-0.5">
+                    İmsakiye
+                </h1>
+                <div class="flex flex-wrap items-center gap-2 mt-1 text-xs sm:text-sm text-slate-300">
+                    <span class="inline-flex items-center gap-1.5 text-ramadan-goldLight font-medium">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                        <span id="activeLocationLabel">İzmit, Kocaeli • Türkiye</span>
+                    </span>
+                    <span class="text-slate-500">•</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-ramadan-gold/10 border border-ramadan-gold/25 text-ramadan-goldLight/90">
+                        Diyanet Takvimi
+                    </span>
+                </div>
+            </div>
+
+            <button id="openMenuBtn" type="button" class="glass-card hover:bg-ramadan-gold/15 border border-ramadan-gold/30 text-ramadan-goldLight px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-lg shrink-0" aria-label="Menüyü Aç">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+                <span class="hidden sm:inline">Menü</span>
+            </button>
+        </header>
+
+        <!-- Ana Görünüm Konteyneri -->
+        <main class="flex-1 flex flex-col">
+
+            <!-- 1. GÖRÜNÜM: Ana Ekran (Üstte Tarih & Vakitler, Altta Büyük Geri Sayım) -->
+            <section id="tab-daily" class="tab-content order-1 space-y-5">
+
+                <!-- Tarih ve 6 Namaz Vakti Kartı -->
+                <div class="glass-panel rounded-3xl p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-white/10">
+                        <div>
+                            <div id="dailyHijriBadge" class="text-xs font-semibold uppercase tracking-wider text-ramadan-gold mb-1">
+                                Bugünün Namaz Vakitleri
+                            </div>
+                            <h2 id="dailyDateHeading" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+                                Yükleniyor...
+                            </h2>
+                        </div>
+                        <div class="flex items-center gap-2 no-print">
+                            <button id="prevDayBtn" class="p-2 rounded-xl glass-card hover:bg-ramadan-gold/20 text-slate-200 hover:text-ramadan-goldLight transition" title="Önceki Gün">
+                                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                            </button>
+                            <button id="goTodayBtn" class="hidden px-3 py-2 rounded-xl bg-ramadan-gold/20 border border-ramadan-gold/40 text-ramadan-goldLight text-xs font-semibold hover:bg-ramadan-gold/30 transition">
+                                Bugüne Dön
+                            </button>
+                            <button id="nextDayBtn" class="p-2 rounded-xl glass-card hover:bg-ramadan-gold/20 text-slate-200 hover:text-ramadan-goldLight transition" title="Sonraki Gün">
+                                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6 Vakit Kartları -->
+                    <div id="dailyPrayersGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+                    <!-- Günlük Oruç Süresi ve Veri Durumu -->
+                    <div class="mt-4 pt-3 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                        <span id="fastingDurationLabel" class="flex items-center gap-1.5 text-slate-300">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-ramadan-gold"></i>
+                            <span>İmsak - Akşam Arası: --</span>
+                        </span>
+                        <span id="dataSourceBadge" class="text-[11px] text-slate-400"></span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- 2. GÖRÜNÜM: Tam İmsakiye (29 Günlük Ramazan Tablosu) -->
+            <section id="tab-monthly" class="tab-content hidden order-1 mb-6 -mx-2 sm:mx-0">
+                <div class="glass-panel rounded-2xl sm:rounded-3xl overflow-hidden">
+                    <div class="p-3 sm:p-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+                        <div class="flex items-center gap-2.5 sm:gap-3">
+                            <button class="back-to-today-btn px-3 py-1.5 rounded-xl glass-card text-xs sm:text-sm font-semibold text-ramadan-goldLight hover:bg-ramadan-gold/20 transition flex items-center gap-1.5 no-print">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Geri</span>
+                            </button>
+                            <h3 class="text-base sm:text-lg font-bold text-ramadan-goldLight flex items-center gap-2">
+                                <i data-lucide="scroll-text" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                                <span>Tam İmsakiye</span>
+                            </h3>
+                        </div>
+                        <div class="flex items-center gap-2 sm:gap-3">
+                            <span class="text-[11px] sm:text-xs text-slate-400">8 Şub – 8 Mar 2027</span>
+                            <button onclick="window.print()" class="no-print px-2.5 py-1.5 rounded-lg glass-card text-xs text-slate-200 hover:text-ramadan-goldLight hover:bg-ramadan-gold/15 transition flex items-center gap-1">
+                                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                <span class="hidden sm:inline">Yazdır</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full overflow-x-hidden">
+                        <table class="w-full table-fixed sm:table-auto text-left border-collapse text-[10.5px] sm:text-sm tabular-nums">
+                            <thead>
+                                <tr class="bg-ramadan-950/90 text-ramadan-goldLight border-b border-ramadan-gold/20">
+                                    <th class="w-[10%] sm:w-auto py-2.5 px-1 sm:py-3.5 sm:px-4 font-semibold text-center sm:text-left">
+                                        <span class="sm:hidden">Gün</span>
+                                        <span class="hidden sm:inline">Hicri Tarih</span>
+                                    </th>
+                                    <th class="w-[15%] sm:w-auto py-2.5 px-1 sm:py-3.5 sm:px-4 font-semibold text-center sm:text-left">
+                                        <span class="sm:hidden">Tarih</span>
+                                        <span class="hidden sm:inline">Miladi Tarih</span>
+                                    </th>
+                                    <th class="w-[12.5%] sm:w-auto py-2.5 px-0.5 sm:py-3.5 sm:px-4 font-semibold text-center text-ramadan-gold">İmsak</th>
+                                    <th class="w-[12.5%] sm:w-auto py-2.5 px-0.5 sm:py-3.5 sm:px-4 font-semibold text-center">Güneş</th>
+                                    <th class="w-[12.5%] sm:w-auto py-2.5 px-0.5 sm:py-3.5 sm:px-4 font-semibold text-center">Öğle</th>
+                                    <th class="w-[12.5%] sm:w-auto py-2.5 px-0.5 sm:py-3.5 sm:px-4 font-semibold text-center">İkindi</th>
+                                    <th class="w-[12.5%] sm:w-auto py-2.5 px-0.5 sm:py-3.5 sm:px-4 font-semibold text-center text-emerald-300">
+                                        <span class="sm:hidden">İftar</span>
+                                        <span class="hidden sm:inline">Akşam (İftar)</span>
+                                    </th>
+                                    <th class="w-[12.5%] sm:w-auto py-2.5 px-0.5 sm:py-3.5 sm:px-4 font-semibold text-center">Yatsı</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monthlyTableBody" class="divide-y divide-white/5"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. GÖRÜNÜM: Özel Günler ve Ramazan Bayramı -->
+            <section id="tab-special" class="tab-content hidden order-1 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <button class="back-to-today-btn px-3.5 py-2 rounded-xl glass-card text-xs sm:text-sm font-semibold text-ramadan-goldLight hover:bg-ramadan-gold/20 transition flex items-center gap-1.5">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Geri</span>
+                    </button>
+                    <h3 class="text-base sm:text-lg font-bold text-ramadan-goldLight flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        <span>Özel Günler &amp; Bayram</span>
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+                    <div class="glass-panel rounded-3xl p-6 border-ramadan-gold/40 md:col-span-2 bg-gradient-to-br from-ramadan-gold/15 via-ramadan-900/80 to-emerald-950/60">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-semibold mb-2">
+                                    1 Şevval 1448 • 9 Mart 2027 Salı
+                                </span>
+                                <h4 class="font-serif text-2xl sm:text-3xl font-bold text-white">Ramazan Bayramı Namazı</h4>
+                                <p id="bayramLocationNote" class="text-xs sm:text-sm text-slate-300 mt-1">
+                                    İzmit, Kocaeli için tahmini bayram namazı saati (Güneş doğuşundan ~42 dk sonra)
+                                </p>
+                            </div>
+                            <div class="text-left sm:text-right bg-ramadan-950/70 border border-ramadan-gold/40 rounded-2xl px-6 py-4 shrink-0">
+                                <div class="text-[11px] uppercase tracking-wider text-ramadan-goldLight font-semibold">Bayram Namazı</div>
+                                <div id="bayramPrayerTime" class="font-mono text-4xl font-extrabold text-ramadan-goldLight mt-0.5">--:--</div>
+                                <div id="bayramSunriseNote" class="text-[11px] text-slate-400 mt-1">Güneş: --:--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="p-2.5 rounded-xl bg-ramadan-gold/15 text-ramadan-goldLight">
+                                <i data-lucide="moon" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Ramazan Başlangıcı</h4>
+                                <span class="text-xs text-ramadan-goldLight">1 Ramazan 1448</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-200 font-semibold mt-2">8 Şubat 2027 Pazartesi</p>
+                        <p class="text-xs text-slate-400 mt-1">İlk Teravih Namazı 7 Şubat 2027 Pazar akşamı kılınacaktır.</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5 border-ramadan-gold/35">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="p-2.5 rounded-xl bg-ramadan-gold/20 text-ramadan-goldLight">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-ramadan-goldLight">Kadir Gecesi</h4>
+                                <span class="text-xs text-slate-300">26 Ramazan • 27. Gece</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-white font-semibold mt-2">5 Mart 2027 Cuma</p>
+                        <p class="text-xs text-slate-400 mt-1">Bin aydan daha hayırlı mübarek Kadir Gecesi.</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="p-2.5 rounded-xl bg-sky-500/15 text-sky-300">
+                                <i data-lucide="sunrise" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white">Ramazan Arefesi</h4>
+                                <span class="text-xs text-sky-300">29 Ramazan 1448 (Son Oruç Günü)</span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-slate-200 font-semibold mt-2">8 Mart 2027 Pazartesi</p>
+                        <p class="text-xs text-slate-400 mt-1">2027 Ramazan ayı 29 gün sürmektedir.</p>
+                    </div>
+
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="p-2.5 rounded-xl bg-emerald-500/15 text-emerald-300">
+                                <i data-lucide="calendar-heart" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-300">Ramazan Bayramı Günleri</h4>
+                                <span class="text-xs text-slate-300">1 – 3 Şevval 1448</span>
+                            </div>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-slate-200 space-y-1.5 mt-2">
+                            <li><span class="text-emerald-300 font-semibold">1. Gün:</span> 9 Mart 2027 Salı</li>
+                            <li><span class="text-emerald-300 font-semibold">2. Gün:</span> 10 Mart 2027 Çarşamba</li>
+                            <li><span class="text-emerald-300 font-semibold">3. Gün:</span> 11 Mart 2027 Perşembe</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. GÖRÜNÜM: Zikirmatik -->
+            <section id="tab-zikirmatik" class="tab-content hidden order-1 mb-2 sm:mb-6">
+                <!-- Zikir Listesi Ekranı -->
+                <div id="zikirListView" class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <button class="back-to-today-btn px-3.5 py-2 rounded-xl glass-card text-xs sm:text-sm font-semibold text-ramadan-goldLight hover:bg-ramadan-gold/20 transition flex items-center gap-1.5">
+                                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                                <span>Geri</span>
+                            </button>
+                            <h3 class="text-base sm:text-lg font-bold text-ramadan-goldLight flex items-center gap-2">
+                                <i data-lucide="fingerprint" class="w-5 h-5"></i>
+                                <span>Zikirmatik</span>
+                            </h3>
+                        </div>
+                        <button id="openAddZikirBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-ramadan-goldDark via-ramadan-gold to-ramadan-goldLight text-ramadan-950 text-xs sm:text-sm font-bold hover:brightness-110 transition flex items-center gap-1.5 shadow-lg">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>Kendi Zikrini Ekle</span>
+                        </button>
+                    </div>
+
+                    <div id="zikirCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                </div>
+
+                <!-- Aktif Zikir Sayacı Ekranı (Tek Ekrana Sığan Kompakt Düzen) -->
+                <div id="zikirCounterView" class="hidden space-y-2.5 sm:space-y-3.5 max-w-md mx-auto">
+                    <!-- Üst Bar -->
+                    <div class="flex items-center justify-between gap-2">
+                        <button id="backToZikirListBtn" type="button" class="px-3 py-1.5 rounded-xl bg-ramadan-gold/20 border border-ramadan-gold/50 hover:bg-ramadan-gold/30 text-ramadan-goldLight text-xs font-bold flex items-center gap-1.5 shadow-md transition shrink-0" title="Zikir Listesine Dön">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>Geri</span>
+                        </button>
+                        <h3 id="activeZikirTitle" class="text-base sm:text-xl font-bold text-white truncate px-2">Salavat</h3>
+                        <button id="deleteCustomZikirBtn" type="button" class="hidden p-2 rounded-xl glass-card hover:bg-rose-500/20 text-rose-300 transition shrink-0" title="Bu Zikri Sil">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                        <div id="deleteBtnSpacer" class="w-14 shrink-0"></div>
+                    </div>
+
+                    <!-- Okunuşu / Anlamı Kartı -->
+                    <div class="glass-panel rounded-2xl p-3 sm:p-4">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="inline-flex items-center gap-1 bg-ramadan-950/60 p-0.5 rounded-full border border-white/10">
+                                <button id="zikirTabReading" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/25 text-emerald-300 transition">Okunuşu</button>
+                                <button id="zikirTabMeaning" type="button" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white transition">Anlamı</button>
+                            </div>
+                            <button id="toggleZikirTextBtn" type="button" class="p-1 rounded-full text-slate-400 hover:text-white transition" title="Gizle/Göster">
+                                <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <p id="activeZikirText" class="text-xs sm:text-sm text-slate-100 leading-snug font-medium">
+                            Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed
+                        </p>
+                    </div>
+
+                    <!-- Dairesel Zikir Sayacı Butonu -->
+                    <div class="flex justify-center py-0.5">
+                        <button id="zikirTapBtn" type="button" class="relative w-44 h-44 sm:w-56 sm:h-56 rounded-full flex items-center justify-center select-none active:scale-95 transition-transform duration-100 focus:outline-none group">
+                            <svg class="absolute inset-0 w-full h-full -rotate-90 drop-shadow-[0_10px_24px_rgba(0,0,0,0.5)]" viewBox="0 0 260 260">
+                                <circle cx="130" cy="130" r="116" fill="#9ae652" stroke="#1e293b" stroke-width="18" />
+                                <circle id="zikirProgressRing" cx="130" cy="130" r="116" fill="none" stroke="#84cc16" stroke-width="18" stroke-linecap="round" stroke-dasharray="728.85" stroke-dashoffset="728.85" class="transition-all duration-200" />
+                            </svg>
+                            <div class="relative z-10 flex flex-col items-center justify-center text-slate-900 pointer-events-none">
+                                <span class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-slate-800/80 mb-0.5">KALAN</span>
+                                <span id="zikirRemainingNum" class="font-mono text-5xl sm:text-6xl font-black tracking-tight text-slate-900 leading-none">99</span>
+                                <span id="zikirRoundCountText" class="text-[11px] sm:text-xs font-bold text-slate-800/85 mt-1">Bu turda 0</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Tur, Toplam ve 99/33 Hedef Seçici -->
+                    <div class="flex items-center justify-between gap-2 px-0.5">
+                        <div class="flex items-center gap-1.5">
+                            <span id="zikirTurBadge" class="px-2.5 py-1 rounded-full bg-lime-400/20 border border-lime-400/40 text-lime-300 text-[11px] font-bold">Tur 1</span>
+                            <span id="zikirTotalInlineBadge" class="px-2.5 py-1 rounded-full glass-card text-slate-200 text-[11px] font-semibold">Toplam: 0</span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <button id="target99Btn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 bg-lime-400/20 text-lime-300 border border-lime-400/50">
+                                <span>99</span>
+                            </button>
+                            <button id="target33Btn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 glass-card text-slate-300">
+                                <span>33</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Alt Kontrol Barı: Ses, Titreşim, Otomatik, Sıfırla -->
+                    <div class="glass-panel rounded-2xl p-1.5 grid grid-cols-4 gap-1">
+                        <button id="zikirSoundToggleBtn" type="button" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-300 hover:bg-white/5 transition">
+                            <i data-lucide="volume-x" class="w-4 h-4"></i>
+                            <span>Ses</span>
+                        </button>
+                        <button id="zikirVibrateToggleBtn" type="button" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold bg-lime-400/20 text-lime-300 transition">
+                            <i data-lucide="smartphone" class="w-4 h-4"></i>
+                            <span>Titreşim</span>
+                        </button>
+                        <button id="zikirAutoToggleBtn" type="button" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-300 hover:bg-white/5 transition">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            <span>Otomatik</span>
+                        </button>
+                        <button id="zikirResetBtn" type="button" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/10 transition">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Sıfırla</span>
+                        </button>
+                    </div>
+
+                    <!-- Zikir Kayıt Defteri -->
+                    <div class="glass-panel rounded-2xl p-3 space-y-2">
+                        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-white/10">
+                            <div class="flex items-center gap-1.5 text-[11px] font-bold text-ramadan-goldLight uppercase tracking-wider">
+                                <i data-lucide="notebook-pen" class="w-3.5 h-3.5"></i>
+                                <span>Zikir Kayıtları</span>
+                            </div>
+                            <button id="clearZikirHistoryBtn" type="button" class="text-[10px] text-slate-400 hover:text-rose-300 transition">
+                                Kayıtları Temizle
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-1.5 text-center">
+                            <div class="rounded-xl bg-ramadan-950/60 border border-white/5 py-1.5 px-1">
+                                <div class="text-[9px] text-slate-400 uppercase">Toplam</div>
+                                <div id="zikirStatTotal" class="font-mono text-sm font-extrabold text-white">0</div>
+                            </div>
+                            <div class="rounded-xl bg-ramadan-950/60 border border-white/5 py-1.5 px-1">
+                                <div class="text-[9px] text-slate-400 uppercase">Biten Tur</div>
+                                <div id="zikirStatRounds" class="font-mono text-sm font-extrabold text-lime-300">0</div>
+                            </div>
+                            <div class="rounded-xl bg-ramadan-950/60 border border-white/5 py-1.5 px-1">
+                                <div class="text-[9px] text-slate-400 uppercase">Bugün</div>
+                                <div id="zikirStatToday" class="font-mono text-sm font-extrabold text-ramadan-goldLight">0</div>
+                            </div>
+                        </div>
+
+                        <div id="zikirHistoryList" class="space-y-1 max-h-20 overflow-y-auto pr-1 text-[11px]"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. GÖRÜNÜM: Hakkında -->
+            <section id="tab-about" class="tab-content hidden order-1 mb-6">
+                <div class="flex items-center justify-between mb-4">
+                    <button class="back-to-today-btn px-3.5 py-2 rounded-xl glass-card text-xs sm:text-sm font-semibold text-ramadan-goldLight hover:bg-ramadan-gold/20 transition flex items-center gap-1.5">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        <span>Geri</span>
+                    </button>
+                    <h3 class="text-base sm:text-lg font-bold text-ramadan-goldLight flex items-center gap-2">
+                        <i data-lucide="info" class="w-5 h-5"></i>
+                        <span>Hakkında</span>
+                    </h3>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Uygulama Tanıtım Kartı -->
+                    <div class="glass-panel rounded-3xl p-6 text-center relative overflow-hidden">
+                        <div class="absolute -top-14 left-1/2 -translate-x-1/2 w-56 h-28 bg-ramadan-gold/15 blur-3xl pointer-events-none"></div>
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-ramadan-gold/25 to-ramadan-950 border border-ramadan-gold/45 flex items-center justify-center shadow-lg mb-3">
+                                <i data-lucide="moon-star" class="w-8 h-8 text-ramadan-goldLight"></i>
+                            </div>
+                            <h4 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide">İmsakiye</h4>
+                            <p class="text-xs text-ramadan-goldLight/90 font-semibold uppercase tracking-[0.18em] mt-1">
+                                Hicri 1448 • 2027 Ramazan
+                            </p>
+                            <p class="text-sm text-slate-300 leading-relaxed max-w-lg mt-4">
+                                Bu uygulama; mübarek Ramazan ayının manevi atmosferini en sade, güvenilir ve huzurlu şekilde yaşayabilmeniz için tasarlandı. Dünyanın neresinde olursanız olun Diyanet hesaplama metoduna uygun günlük namaz vakitlerini, iftar ve sahur geri sayımlarını, 29 günlük tam imsakiyeyi, özel günleri ve kişisel kayıt tutabilen Zikirmatik'i reklamsız, hızlı ve tek bir çatı altında sunmayı amaçlar.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Öne Çıkan Özellikler -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <h5 class="text-xs font-bold uppercase tracking-wider text-ramadan-goldLight mb-3 flex items-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Neler Sunar?</span>
+                        </h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-300">
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-ramadan-950/50 border border-white/5">
+                                <i data-lucide="clock" class="w-4 h-4 text-ramadan-gold mt-0.5 shrink-0"></i>
+                                <span>Canlı sahur ve iftar geri sayımı ile Türkiye ve dünya geneli vakit takibi.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-ramadan-950/50 border border-white/5">
+                                <i data-lucide="table" class="w-4 h-4 text-ramadan-gold mt-0.5 shrink-0"></i>
+                                <span>Tek ekrana sığan, geçen günleri otomatik işaretleyen 29 günlük Tam İmsakiye.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-ramadan-950/50 border border-white/5">
+                                <i data-lucide="fingerprint" class="w-4 h-4 text-lime-300 mt-0.5 shrink-0"></i>
+                                <span>Otomatik mod, kendi zikrini ekleme ve cihaz içi kayıt defterine sahip Zikirmatik.</span>
+                            </div>
+                            <div class="flex items-start gap-2.5 p-3 rounded-xl bg-ramadan-950/50 border border-white/5">
+                                <i data-lucide="bell-ring" class="w-4 h-4 text-emerald-300 mt-0.5 shrink-0"></i>
+                                <span>Özelleştirilebilir İmsak (Sahur) ve Akşam (İftar) alarm ve ezan sesleri.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yapımcı Kartı -->
+                    <div class="glass-panel rounded-2xl p-5 border-ramadan-gold/35 bg-gradient-to-br from-ramadan-gold/10 via-ramadan-900/80 to-ramadan-950/90">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-2xl bg-ramadan-gold/20 border border-ramadan-gold/40 flex items-center justify-center text-ramadan-goldLight font-serif text-xl font-bold shrink-0">
+                                    HÇ
+                                </div>
+                                <div>
+                                    <div class="text-[11px] uppercase tracking-wider text-ramadan-goldLight font-semibold">Yapımcı &amp; Geliştirici</div>
+                                    <div class="text-lg font-extrabold text-white mt-0.5">Hüseyin Çakım</div>
+                                    <p class="text-xs text-slate-300 mt-0.5">
+                                        İbadetlerinize ve Ramazan heyecanınıza küçük bir vesile olması dileğiyle.
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="text-left sm:text-right text-[11px] text-slate-400 shrink-0">
+                                <div class="inline-block px-3 py-1 rounded-full bg-white/5 border border-white/10 text-ramadan-goldLight font-semibold">
+                                    Sürüm 1.0
+                                </div>
+                                <div class="mt-1.5">Hayırlı Ramazanlar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center text-[11px] text-slate-500 pt-3 pb-2 no-print">
+            İmsakiye • Yapımcı: Hüseyin Çakım • Diyanet hesaplama metoduyla sunulmaktadır.
+        </footer>
+    </div>
+
+    <!-- Yan Menü Çubuğu (Navigation Drawer) -->
+    <div id="sideMenuOverlay" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm transition-opacity duration-200 no-print">
+        <aside id="sideMenuDrawer" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] glass-panel border-l border-ramadan-gold/35 shadow-2xl flex flex-col p-5 translate-x-full transition-transform duration-250 ease-out">
+            <!-- Menü Üst Kısım -->
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-ramadan-gold/20 border border-ramadan-gold/40 flex items-center justify-center text-ramadan-goldLight">
+                        <i data-lucide="moon-star" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <div class="font-serif text-lg font-bold text-white leading-tight">İmsakiye</div>
+                        <div class="text-[10px] uppercase tracking-widest text-ramadan-goldLight/80">Menü</div>
+                    </div>
+                </div>
+                <button id="closeMenuBtn" type="button" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition" aria-label="Menüyü Kapat">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Ana Menü Sekmeleri -->
+            <div class="space-y-2 flex-1 overflow-y-auto">
+                <button type="button" data-menu-tab="daily" class="menu-nav-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition flex items-center gap-3 bg-ramadan-gold/20 border border-ramadan-gold/40 text-ramadan-goldLight">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    <span>Ana Ekran</span>
+                </button>
+                <button type="button" data-menu-tab="monthly" class="menu-nav-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition flex items-center gap-3 glass-card text-slate-200 hover:text-white hover:border-ramadan-gold/40">
+                    <i data-lucide="table" class="w-4 h-4 text-ramadan-goldLight"></i>
+                    <span>İmsakiye</span>
+                </button>
+                <button type="button" data-menu-tab="zikirmatik" class="menu-nav-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition flex items-center gap-3 glass-card text-slate-200 hover:text-white hover:border-ramadan-gold/40">
+                    <i data-lucide="fingerprint" class="w-4 h-4 text-lime-300"></i>
+                    <span>Zikirmatik</span>
+                </button>
+                <button type="button" data-menu-tab="special" class="menu-nav-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition flex items-center gap-3 glass-card text-slate-200 hover:text-white hover:border-ramadan-gold/40">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-ramadan-goldLight"></i>
+                    <span>Özel Günler</span>
+                </button>
+            </div>
+
+            <!-- En Alt Bölüm: Ayarlar ve Hakkında -->
+            <div class="pt-4 mt-4 border-t border-white/10 space-y-2">
+                <button type="button" id="menuSettingsBtn" class="w-full px-4 py-3 rounded-xl text-sm font-semibold transition flex items-center gap-3 glass-card text-slate-200 hover:text-ramadan-goldLight hover:border-ramadan-gold/40">
+                    <i data-lucide="settings" class="w-4 h-4 text-ramadan-goldLight"></i>
+                    <span>Ayarlar</span>
+                </button>
+                <button type="button" data-menu-tab="about" class="menu-nav-btn w-full px-4 py-3 rounded-xl text-sm font-semibold transition flex items-center gap-3 glass-card text-slate-200 hover:text-ramadan-goldLight hover:border-ramadan-gold/40">
+                    <i data-lucide="info" class="w-4 h-4 text-sky-300"></i>
+                    <span>Hakkında</span>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Konum ve Bildirim Ayarları Modal Penceresi -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+        <div class="glass-panel rounded-2xl w-full max-w-md max-h-[90vh] overflow-y-auto p-6 border border-ramadan-gold/40 shadow-2xl relative">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                <div class="flex items-center gap-2 text-ramadan-goldLight font-bold text-lg">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Ayarlar</span>
+                </div>
+                <button id="closeSettingsBtn" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-300 mb-4">Konumunuzu ve İmsak/İftar alarm tercihlerinizi bir kez ayarlayın; tarayıcınız otomatik olarak hatırlar.</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label for="countrySelect" class="block text-xs font-medium text-ramadan-goldLight mb-1.5 uppercase tracking-wider">Ülke</label>
+                    <select id="countrySelect" class="w-full bg-ramadan-950/90 border border-ramadan-gold/30 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-ramadan-gold transition"></select>
+                </div>
+                <div>
+                    <label for="citySelect" class="block text-xs font-medium text-ramadan-goldLight mb-1.5 uppercase tracking-wider">Şehir / İl</label>
+                    <select id="citySelect" class="w-full bg-ramadan-950/90 border border-ramadan-gold/30 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-ramadan-gold transition"></select>
+                </div>
+                <div>
+                    <label for="districtSelect" class="block text-xs font-medium text-ramadan-goldLight mb-1.5 uppercase tracking-wider">İlçe / Bölge</label>
+                    <select id="districtSelect" class="w-full bg-ramadan-950/90 border border-ramadan-gold/30 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-ramadan-gold transition"></select>
+                </div>
+
+                <!-- Bildirim ve Alarm Ayarları -->
+                <div class="pt-4 mt-2 border-t border-white/10 space-y-4">
+                    <div class="flex items-center gap-2 text-ramadan-goldLight text-sm font-semibold">
+                        <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                        <span>Bildirim ve Alarm Ayarları</span>
+                    </div>
+
+                    <!-- İmsak (Sahur) Bildirimi -->
+                    <div class="bg-ramadan-950/60 border border-ramadan-gold/20 rounded-xl p-3.5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-semibold text-white">İmsak (Sahur) Alarmı</div>
+                                <div class="text-[11px] text-slate-400">2 saat öncesine kadar uyandırma kur</div>
+                            </div>
+                            <input type="checkbox" id="imsakNotifEnabled" class="w-4 h-4 accent-[#e6c15c] cursor-pointer" />
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="imsakOffsetSelect" class="block text-[10px] text-slate-400 uppercase mb-1">Ne Zaman Çalsın?</label>
+                                <select id="imsakOffsetSelect" class="w-full bg-ramadan-900 border border-ramadan-gold/25 text-white rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-ramadan-gold">
+                                    <option value="0">Tam Vaktinde</option>
+                                    <option value="5">5 dk önce</option>
+                                    <option value="15">15 dk önce</option>
+                                    <option value="30">30 dk önce (Yarım saat)</option>
+                                    <option value="60">1 saat önce</option>
+                                    <option value="120">2 saat önce</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="imsakSoundSelect" class="block text-[10px] text-slate-400 uppercase mb-1">Alarm Sesi</label>
+                                <div class="flex gap-1.5">
+                                    <select id="imsakSoundSelect" class="w-full bg-ramadan-900 border border-ramadan-gold/25 text-white rounded-lg px-2 py-2 text-xs focus:outline-none focus:border-ramadan-gold">
+                                        <option value="davul">Ramazan Davulu</option>
+                                        <option value="sabahezani">Sabah Ezanı</option>
+                                        <option value="ramazan">Ramazan Melodisi 1</option>
+                                        <option value="ramazan2">Ramazan Melodisi 2</option>
+                                        <option value="AksamEzani">Akşam Ezanı</option>
+                                        <option value="ozel">Kendi MP3 Dosyam</option>
+                                    </select>
+                                    <button type="button" id="testImsakSoundBtn" class="px-2.5 rounded-lg bg-ramadan-gold/20 border border-ramadan-gold/40 text-ramadan-goldLight hover:bg-ramadan-gold/30 transition" title="Sesi Dene">
+                                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                    </button>
+                                    <button type="button" id="stopImsakSoundBtn" class="hidden px-2.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 transition" title="Sesi Durdur">
+                                        <i data-lucide="square" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="imsakCustomAudioBox" class="hidden pt-2 border-t border-white/5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="imsakCustomFile" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ramadan-gold/15 border border-ramadan-gold/35 text-ramadan-goldLight text-xs font-medium hover:bg-ramadan-gold/25 transition">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Cihazdan MP3 Seç</span>
+                                </label>
+                                <input type="file" id="imsakCustomFile" accept="audio/*" class="hidden" />
+                                <span id="imsakCustomFileName" class="text-[11px] text-slate-400 truncate max-w-[160px]">Dosya seçilmedi</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Akşam (İftar) Bildirimi -->
+                    <div class="bg-ramadan-950/60 border border-emerald-500/20 rounded-xl p-3.5 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-semibold text-emerald-300">Akşam (İftar) Alarmı</div>
+                                <div class="text-[11px] text-slate-400">Tam iftar vaktinde otomatik çalar</div>
+                            </div>
+                            <input type="checkbox" id="iftarNotifEnabled" class="w-4 h-4 accent-[#34d399] cursor-pointer" />
+                        </div>
+                        <div>
+                            <label for="iftarSoundSelect" class="block text-[10px] text-slate-400 uppercase mb-1">Alarm / Ezan Sesi</label>
+                            <div class="flex gap-1.5">
+                                <select id="iftarSoundSelect" class="w-full bg-ramadan-900 border border-emerald-500/25 text-white rounded-lg px-2.5 py-2 text-xs focus:outline-none focus:border-emerald-400">
+                                    <option value="AksamEzani">Akşam Ezanı</option>
+                                    <option value="davul">Ramazan Davulu</option>
+                                    <option value="ramazan">Ramazan Melodisi 1</option>
+                                    <option value="ramazan2">Ramazan Melodisi 2</option>
+                                    <option value="sabahezani">Sabah Ezanı</option>
+                                    <option value="ozel">Kendi MP3 Dosyam</option>
+                                </select>
+                                <button type="button" id="testIftarSoundBtn" class="px-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/30 transition" title="Sesi Dene">
+                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                </button>
+                                <button type="button" id="stopIftarSoundBtn" class="hidden px-2.5 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-300 hover:bg-rose-500/30 transition" title="Sesi Durdur">
+                                    <i data-lucide="square" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="iftarCustomAudioBox" class="hidden pt-2 border-t border-white/5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label for="iftarCustomFile" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-medium hover:bg-emerald-500/25 transition">
+                                    <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                                    <span>Cihazdan MP3 Seç</span>
+                                </label>
+                                <input type="file" id="iftarCustomFile" accept="audio/*" class="hidden" />
+                                <span id="iftarCustomFileName" class="text-[11px] text-slate-400 truncate max-w-[160px]">Dosya seçilmedi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 flex items-center gap-3">
+                <button id="saveLocationBtn" class="flex-1 bg-gradient-to-r from-ramadan-goldDark via-ramadan-gold to-ramadan-goldLight text-ramadan-950 font-bold py-2.5 px-5 rounded-xl hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    <span>Kaydet ve Uygula</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim / Alarm Uyarı Toast Kutusu -->
+    <div id="alarmToast" class="fixed bottom-5 right-5 z-[60] hidden max-w-sm glass-panel border border-ramadan-gold/60 rounded-2xl p-4 shadow-2xl no-print">
+        <div class="flex items-start gap-3">
+            <div class="p-2 rounded-xl bg-ramadan-gold/20 text-ramadan-goldLight">
+                <i data-lucide="bell-ring" class="w-5 h-5"></i>
+            </div>
+            <div class="flex-1">
+                <h4 id="alarmToastTitle" class="text-sm font-bold text-ramadan-goldLight">Vakit Bildirimi</h4>
+                <p id="alarmToastText" class="text-xs text-slate-200 mt-0.5"></p>
+            </div>
+            <button id="closeAlarmToast" class="text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Kendi Zikrini Ekle Modalı -->
+    <div id="addZikirModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+        <div class="glass-panel rounded-2xl w-full max-w-md p-6 border border-ramadan-gold/40 shadow-2xl relative">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+                <div class="flex items-center gap-2 text-ramadan-goldLight font-bold text-lg">
+                    <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    <span>Yeni Zikir Ekle</span>
+                </div>
+                <button id="closeAddZikirBtn" type="button" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-3.5">
+                <div>
+                    <label for="newZikirTitle" class="block text-xs font-medium text-ramadan-goldLight mb-1 uppercase tracking-wider">Zikir Adı *</label>
+                    <input id="newZikirTitle" type="text" placeholder="Örn: Yâ Şâfî" class="w-full bg-ramadan-950/90 border border-ramadan-gold/30 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-ramadan-gold" />
+                </div>
+                <div>
+                    <label for="newZikirReading" class="block text-xs font-medium text-ramadan-goldLight mb-1 uppercase tracking-wider">Okunuşu</label>
+                    <input id="newZikirReading" type="text" placeholder="Örn: Yâ Şâfî celle celâlühû" class="w-full bg-ramadan-950/90 border border-ramadan-gold/30 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-ramadan-gold" />
+                </div>
+                <div>
+                    <label for="newZikirMeaning" class="block text-xs font-medium text-ramadan-goldLight mb-1 uppercase tracking-wider">Anlamı</label>
+                    <input id="newZikirMeaning" type="text" placeholder="Örn: Ey şifa veren Allah'ım" class="w-full bg-ramadan-950/90 border border-ramadan-gold/30 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-ramadan-gold" />
+                </div>
+                <div>
+                    <label for="newZikirTarget" class="block text-xs font-medium text-ramadan-goldLight mb-1 uppercase tracking-wider">Varsayılan Hedef</label>
+                    <select id="newZikirTarget" class="w-full bg-ramadan-950/90 border border-ramadan-gold/30 text-white rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-ramadan-gold">
+                        <option value="33">33</option>
+                        <option value="99" selected>99</option>
+                        <option value="100">100</option>
+                        <option value="500">500</option>
+                        <option value="1000">1000</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-5 flex items-center gap-3">
+                <button id="saveNewZikirBtn" type="button" class="flex-1 bg-gradient-to-r from-ramadan-goldDark via-ramadan-gold to-ramadan-goldLight text-ramadan-950 font-bold py-2.5 px-5 rounded-xl hover:brightness-110 transition">
+                    Ekle ve Başla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Otomatik Zikir Süre Ayarlama Modalı -->
+    <div id="zikirAutoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
+        <div class="glass-panel rounded-3xl w-full max-w-sm p-5 space-y-4 border border-lime-400/40 shadow-2xl relative">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+                <div class="flex items-center gap-2 text-sm font-bold text-lime-300">
+                    <i data-lucide="timer" class="w-4 h-4"></i>
+                    <span>Otomatik Zikir Hızı</span>
+                </div>
+                <button id="zikirAutoClosePanelBtn" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10 transition" title="Kapat">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="text-center">
+                <div class="text-[11px] uppercase tracking-wider text-slate-400 mb-1">Her Zikir Arası Süre</div>
+                <span id="zikirAutoSpeedDisplay" class="inline-block font-mono text-2xl font-extrabold px-4 py-1.5 rounded-xl bg-lime-400/15 text-lime-300 border border-lime-400/40">
+                    2 sn
+                </span>
+            </div>
+
+            <div class="space-y-1.5 pt-1">
+                <input id="zikirAutoSlider" type="range" min="0.5" max="60" step="0.5" value="2" class="w-full accent-lime-400 cursor-pointer h-2 bg-ramadan-950 rounded-lg" />
+                <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                    <span>0.5 sn</span>
+                    <span>15 sn</span>
+                    <span>30 sn</span>
+                    <span>45 sn</span>
+                    <span>60 sn</span>
+                </div>
+            </div>
+
+            <div class="pt-1">
+                <button id="zikirAutoStartStopBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-lime-500 to-emerald-500 text-ramadan-950 text-sm font-extrabold hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-2 shadow-lg">
+                    <i data-lucide="play" class="w-4 h-4"></i>
+                    <span>Başlat</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. DÜNYA VE TÜRKİYE (81 İL) KONUM VERİTABANI
+        // ==========================================
+        const WORLD_LOCATIONS = {
+            "Turkey": {
+                label: "Türkiye",
+                cities: {
+                    "Adana": ["Seyhan", "Çukurova", "Yüreğir", "Sarıçam", "Ceyhan", "Kozan"],
+                    "Adıyaman": ["Merkez", "Kahta", "Besni", "Gölbaşı"],
+                    "Afyonkarahisar": ["Merkez", "Sandıklı", "Dinar", "Bolvadin", "Emirdağ"],
+                    "Ağrı": ["Merkez", "Patnos", "Doğubayazıt", "Diyadin"],
+                    "Aksaray": ["Merkez", "Ortaköy", "Eskil", "Gülağaç"],
+                    "Amasya": ["Merkez", "Merzifon", "Suluova", "Taşova"],
+                    "Ankara": ["Çankaya", "Keçiören", "Yenimahalle", "Mamak", "Etimesgut", "Sincan", "Altındağ", "Pursaklar", "Gölbaşı", "Polatlı"],
+                    "Antalya": ["Muratpaşa", "Kepez", "Konyaaltı", "Alanya", "Manavgat", "Serik", "Döşemealtı", "Aksu", "Kemer", "Kaş"],
+                    "Ardahan": ["Merkez", "Göle", "Çıldır", "Hanak"],
+                    "Artvin": ["Merkez", "Hopa", "Arhavi", "Borçka", "Yusufeli"],
+                    "Aydın": ["Efeler", "Nazilli", "Söke", "Kuşadası", "Didim", "İncirliova"],
+                    "Balıkesir": ["Altıeylül", "Karesi", "Bandırma", "Edremit", "Gönen", "Ayvalık", "Burhaniye"],
+                    "Bartın": ["Merkez", "Amasra", "Ulus", "Kurucaşile"],
+                    "Batman": ["Merkez", "Kozluk", "Sason", "Beşiri"],
+                    "Bayburt": ["Merkez", "Aydıntepe", "Demirözü"],
+                    "Bilecik": ["Merkez", "Bozüyük", "Osmaneli", "Söğüt"],
+                    "Bingöl": ["Merkez", "Genç", "Solhan", "Karlıova"],
+                    "Bitlis": ["Merkez", "Tatvan", "Güroymak", "Ahlat", "Adilcevaz"],
+                    "Bolu": ["Merkez", "Gerede", "Mudurnu", "Göynük", "Mengen"],
+                    "Burdur": ["Merkez", "Bucak", "Gölhisar", "Yeşilova"],
+                    "Bursa": ["Osmangazi", "Yıldırım", "Nilüfer", "İnegöl", "Gemlik", "Mustafakemalpaşa", "Mudanya", "Gürsu", "Kestel", "Karacabey"],
+                    "Çanakkale": ["Merkez", "Biga", "Çan", "Gelibolu", "Ayvacık", "Ezine"],
+                    "Çankırı": ["Merkez", "Çerkeş", "Ilgaz", "Kurşunlu"],
+                    "Çorum": ["Merkez", "Sungurlu", "Osmancık", "İskilip", "Alaca"],
+                    "Denizli": ["Pamukkale", "Merkezefendi", "Çivril", "Acıpayam", "Tavas", "Sarayköy"],
+                    "Diyarbakır": ["Bağlar", "Kayapınar", "Yenişehir", "Sur", "Ergani", "Bismil", "Silvan"],
+                    "Düzce": ["Merkez", "Akçakoca", "Kaynaşlı", "Gölyaka", "Cumayeri"],
+                    "Edirne": ["Merkez", "Keşan", "Uzunköprü", "İpsala", "Havsa"],
+                    "Elazığ": ["Merkez", "Kovancılar", "Karakoçan", "Palu", "Baskil"],
+                    "Erzincan": ["Merkez", "Tercan", "Üzümlü", "Refahiye"],
+                    "Erzurum": ["Yakutiye", "Palandöken", "Aziziye", "Horasan", "Oltu", "Pasinler"],
+                    "Eskişehir": ["Odunpazarı", "Tepebaşı", "Sivrihisar", "Çifteler", "Seyitgazi"],
+                    "Gaziantep": ["Şahinbey", "Şehitkamil", "Nizip", "İslahiye", "Nurdağı", "Oğuzeli"],
+                    "Giresun": ["Merkez", "Bulancak", "Espiye", "Görele", "Tirebolu"],
+                    "Gümüşhane": ["Merkez", "Kelkit", "Şiran", "Torul"],
+                    "Hakkari": ["Merkez", "Yüksekova", "Şemdinli", "Çukurca"],
+                    "Hatay": ["Antakya", "İskenderun", "Defne", "Dörtyol", "Samandağ", "Kırıkhan", "Reyhanlı"],
+                    "Iğdır": ["Merkez", "Tuzluca", "Aralık", "Karakoyunlu"],
+                    "Isparta": ["Merkez", "Yalvaç", "Eğirdir", "Şarkikaraağaç"],
+                    "İstanbul": ["Fatih", "Kadıköy", "Üsküdar", "Beşiktaş", "Bakırköy", "Pendik", "Başakşehir", "Ümraniye", "Bağcılar", "Esenyurt", "Kartal", "Maltepe", "Şişli", "Beyoğlu", "Sarıyer", "Beylikdüzü", "Tuzla", "Küçükçekmece", "Büyükçekmece", "Eyüpsultan", "Gaziosmanpaşa", "Ataşehir", "Sancaktepe", "Çekmeköy"],
+                    "İzmir": ["Konak", "Karşıyaka", "Bornova", "Buca", "Karabağlar", "Bayraklı", "Çiğli", "Gaziemir", "Torbalı", "Menemen", "Ödemiş", "Çeşme", "Urla"],
+                    "Kahramanmaraş": ["Onikişubat", "Dulkadiroğlu", "Elbistan", "Afşin", "Türkoğlu", "Pazarcık"],
+                    "Karabük": ["Merkez", "Safranbolu", "Yenice", "Eskipazar"],
+                    "Karaman": ["Merkez", "Ermenek", "Sarıveliler", "Ayrancı"],
+                    "Kars": ["Merkez", "Kağızman", "Sarıkamış", "Selim"],
+                    "Kastamonu": ["Merkez", "Tosya", "Taşköprü", "İnebolu", "Cide"],
+                    "Kayseri": ["Melikgazi", "Kocasinan", "Talas", "Develi", "Yahyalı", "Bünyan"],
+                    "Kırıkkale": ["Merkez", "Yahşihan", "Keskin", "Delice"],
+                    "Kırklareli": ["Merkez", "Lüleburgaz", "Babaeski", "Vize", "Pınarhisar"],
+                    "Kırşehir": ["Merkez", "Kaman", "Mucur", "Çiçekdağı"],
+                    "Kilis": ["Merkez", "Musabeyli", "Elbeyli", "Polateli"],
+                    "Kocaeli": ["İzmit", "Gebze", "Darıca", "Körfez", "Gölcük", "Derince", "Çayırova", "Kartepe", "Başiskele", "Karamürsel", "Kandıra", "Dilovası"],
+                    "Konya": ["Selçuklu", "Meram", "Karatay", "Ereğli", "Akşehir", "Beyşehir", "Çumra", "Seydişehir"],
+                    "Kütahya": ["Merkez", "Tavşanlı", "Simav", "Gediz", "Emet"],
+                    "Malatya": ["Battalgazi", "Yeşilyurt", "Doğanşehir", "Akçadağ", "Darende"],
+                    "Manisa": ["Yunusemre", "Şehzadeler", "Akhisar", "Turgutlu", "Salihli", "Soma", "Alaşehir"],
+                    "Mardin": ["Artuklu", "Kızıltepe", "Midyat", "Nusaybin", "Derik"],
+                    "Mersin": ["Yenişehir", "Mezitli", "Toroslar", "Akdeniz", "Tarsus", "Erdemli", "Silifke", "Anamur"],
+                    "Muğla": ["Menteşe", "Bodrum", "Fethiye", "Milas", "Marmaris", "Seydikemer", "Ortaca", "Dalaman", "Datça"],
+                    "Muş": ["Merkez", "Bulanık", "Malazgirt", "Varto"],
+                    "Nevşehir": ["Merkez", "Ürgüp", "Avanos", "Gülşehir", "Derinkuyu"],
+                    "Niğde": ["Merkez", "Bor", "Çiftlik", "Ulukışla"],
+                    "Ordu": ["Altınordu", "Ünye", "Fatsa", "Perşembe", "Kumru"],
+                    "Osmaniye": ["Merkez", "Kadirli", "Düziçi", "Bahçe"],
+                    "Rize": ["Merkez", "Çayeli", "Ardeşen", "Pazar", "Fındıklı"],
+                    "Sakarya": ["Adapazarı", "Serdivan", "Akyazı", "Erenler", "Hendek", "Karasu", "Geyve", "Arifiye", "Sapanca"],
+                    "Samsun": ["İlkadım", "Atakum", "Canik", "Bafra", "Çarşamba", "Vezirköprü", "Terme"],
+                    "Siirt": ["Merkez", "Kurtalan", "Pervari", "Baykan"],
+                    "Sinop": ["Merkez", "Boyabat", "Gerze", "Ayancık", "Durağan"],
+                    "Sivas": ["Merkez", "Şarkışla", "Yıldızeli", "Suşehri", "Zara", "Kangal"],
+                    "Şanlıurfa": ["Haliliye", "Eyyübiye", "Karaköprü", "Siverek", "Viranşehir", "Suruç", "Akçakale", "Birecik"],
+                    "Şırnak": ["Merkez", "Cizre", "Silopi", "İdil", "Uludere"],
+                    "Tekirdağ": ["Süleymanpaşa", "Çorlu", "Çerkezköy", "Kapaklı", "Ergene", "Malkara", "Saray", "Şarköy"],
+                    "Tokat": ["Merkez", "Erbaa", "Turhal", "Niksar", "Zile", "Reşadiye"],
+                    "Trabzon": ["Ortahisar", "Akçaabat", "Araklı", "Of", "Yomra", "Arsin", "Vakfıkebir", "Sürmene"],
+                    "Tunceli": ["Merkez", "Pertek", "Mazgirt", "Çemişgezek"],
+                    "Uşak": ["Merkez", "Banaz", "Eşme", "Sivaslı"],
+                    "Van": ["İpekyolu", "Tuşba", "Edremit", "Erciş", "Özalp", "Çaldıran"],
+                    "Yalova": ["Merkez", "Çiftlikköy", "Çınarcık", "Altınova", "Armutlu"],
+                    "Yozgat": ["Merkez", "Sorgun", "Akdağmadeni", "Yerköy", "Boğazlıyan"],
+                    "Zonguldak": ["Merkez", "Ereğli", "Çaycuma", "Devrek", "Kozlu", "Kilimli"]
+                }
+            },
+            "Germany": {
+                label: "Almanya",
+                cities: {
+                    "Berlin": ["Mitte", "Kreuzberg", "Neukölln", "Spandau", "Charlottenburg"],
+                    "Münih": ["Merkez", "Pasing", "Schwabing", "Sendling"],
+                    "Köln": ["Merkez", "Ehrenfeld", "Mülheim", "Kalk", "Nippes"],
+                    "Frankfurt": ["Merkez", "Höchst", "Sachsenhausen", "Bornheim"],
+                    "Hamburg": ["Altona", "Mitte", "Harburg", "Wandsbek"],
+                    "Stuttgart": ["Merkez", "Bad Cannstatt", "Feuerbach", "Vaihingen"],
+                    "Düsseldorf": ["Merkez", "Oberbilk", "Bilk", "Rath"],
+                    "Dortmund": ["Merkez", "Nordstadt", "Hörde", "Huckarde"],
+                    "Essen": ["Merkez", "Altenessen", "Rüttenscheid"],
+                    "Nürnberg": ["Merkez", "Gostenhof", "Langwasser"],
+                    "Hannover": ["Merkez", "Linden", "Vahrenwald"],
+                    "Bremen": ["Merkez", "Gröpelingen", "Hemelingen"]
+                }
+            },
+            "United Kingdom": {
+                label: "İngiltere (Birleşik Krallık)",
+                cities: {
+                    "London": ["Westminster", "Hackney", "Tower Hamlets", "Enfield", "Haringey", "Camden", "Newham"],
+                    "Manchester": ["Merkez", "Rusholme", "Cheetham Hill", "Trafford"],
+                    "Birmingham": ["Merkez", "Sparkhill", "Alum Rock", "Small Heath"],
+                    "Leeds": ["Merkez", "Harehills", "Beeston"],
+                    "Liverpool": ["Merkez", "Toxteth", "Anfield"],
+                    "Edinburgh": ["Merkez", "Leith", "Newington"]
+                }
+            },
+            "France": {
+                label: "Fransa",
+                cities: {
+                    "Paris": ["Merkez", "Saint-Denis", "Argenteuil", "Créteil", "Bobigny"],
+                    "Lyon": ["Merkez", "Vénissieux", "Villeurbanne"],
+                    "Marseille": ["Merkez", "Aix-en-Provence", "Aubagne"],
+                    "Strasbourg": ["Merkez", "Hautepierre", "Neuhof"],
+                    "Lille": ["Merkez", "Roubaix", "Tourcoing"],
+                    "Toulouse": ["Merkez", "Mirail", "Blagnac"]
+                }
+            },
+            "Netherlands": {
+                label: "Hollanda",
+                cities: {
+                    "Amsterdam": ["Merkez", "West", "Oost", "Noord", "Nieuw-West"],
+                    "Rotterdam": ["Merkez", "Zuid", "Delfshaven", "Charlois"],
+                    "Utrecht": ["Merkez", "Kanaleneiland", "Overvecht"],
+                    "The Hague": ["Merkez", "Schilderswijk", "Laak"],
+                    "Eindhoven": ["Merkez", "Woensel", "Gestel"]
+                }
+            },
+            "Belgium": {
+                label: "Belçika",
+                cities: {
+                    "Brussels": ["Schaerbeek", "Molenbeek", "Saint-Josse", "Anderlecht"],
+                    "Antwerp": ["Merkez", "Borgerhout", "Deurne", "Hoboken"],
+                    "Ghent": ["Merkez", "Dampoort", "Ledeberg"],
+                    "Liège": ["Merkez", "Herstal", "Seraing"]
+                }
+            },
+            "Austria": {
+                label: "Avusturya",
+                cities: {
+                    "Vienna": ["Favoriten", "Ottakring", "Brigittenau", "Floridsdorf", "Simmering"],
+                    "Graz": ["Merkez", "Gries", "Lend"],
+                    "Linz": ["Merkez", "Franckviertel", "Bindermichl"],
+                    "Salzburg": ["Merkez", "Lehen", "Itzling"],
+                    "Innsbruck": ["Merkez", "Pradl", "Reichenau"]
+                }
+            },
+            "Switzerland": {
+                label: "İsviçre",
+                cities: {
+                    "Zurich": ["Merkez", "Oerlikon", "Altstetten", "Winterthur"],
+                    "Basel": ["Merkez", "Kleinbasel", "Gundeldingen"],
+                    "Geneva": ["Merkez", "Meyrin", "Carouge"],
+                    "Bern": ["Merkez", "Bümpliz", "Köniz"]
+                }
+            },
+            "United States": {
+                label: "ABD",
+                cities: {
+                    "New York": ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"],
+                    "New Jersey": ["Paterson", "Clifton", "Newark", "Jersey City"],
+                    "Chicago": ["Merkez", "Bridgeview", "Skokie", "Naperville"],
+                    "Los Angeles": ["Merkez", "Anaheim", "Pasadena", "Irvine"],
+                    "Washington": ["Merkez", "Fairfax", "Silver Spring"],
+                    "Houston": ["Merkez", "Sugar Land", "Katy"],
+                    "Detroit": ["Dearborn", "Merkez", "Hamtramck"]
+                }
+            },
+            "Canada": {
+                label: "Kanada",
+                cities: {
+                    "Toronto": ["Merkez", "Mississauga", "Scarborough", "North York", "Brampton"],
+                    "Montreal": ["Merkez", "Laval", "Saint-Laurent"],
+                    "Vancouver": ["Merkez", "Surrey", "Burnaby"],
+                    "Ottawa": ["Merkez", "Nepean", "Kanata"],
+                    "Calgary": ["Merkez", "Northeast", "Southwest"]
+                }
+            },
+            "Saudi Arabia": {
+                label: "Suudi Arabistan",
+                cities: {
+                    "Makkah": ["Mekke Merkez", "Aziziyah", "Shisha"],
+                    "Madinah": ["Medine Merkez", "Quba", "Awali"],
+                    "Riyadh": ["Riyad Merkez", "Olaya", "Malaz"],
+                    "Jeddah": ["Cidde Merkez", "Al-Balad", "Al-Hamra"]
+                }
+            },
+            "United Arab Emirates": {
+                label: "Birleşik Arap Emirlikleri",
+                cities: {
+                    "Dubai": ["Deira", "Bur Dubai", "Jumeirah", "Marina"],
+                    "Abu Dhabi": ["Merkez", "Al Ain", "Khalifa City"],
+                    "Sharjah": ["Merkez", "Al Majaz", "Al Nahda"]
+                }
+            },
+            "Qatar": {
+                label: "Katar",
+                cities: {
+                    "Doha": ["Merkez", "West Bay", "Al Sadd", "Al Wakrah"]
+                }
+            },
+            "Azerbaijan": {
+                label: "Azerbaycan",
+                cities: {
+                    "Baku": ["Nesimi", "Yasamal", "Sebail", "Nerimanov"],
+                    "Ganja": ["Merkez", "Kepez", "Nizami"],
+                    "Sumqayit": ["Merkez"]
+                }
+            },
+            "Cyprus": {
+                label: "KKTC (Kıbrıs)",
+                cities: {
+                    "Nicosia": ["Lefkoşa Merkez", "Gönyeli", "Hamitköy"],
+                    "Kyrenia": ["Girne Merkez", "Alsancak", "Lapta"],
+                    "Famagusta": ["Gazimağusa Merkez", "İskele"]
+                }
+            },
+            "Bosnia and Herzegovina": {
+                label: "Bosna-Hersek",
+                cities: {
+                    "Sarajevo": ["Stari Grad", "Centar", "Ilidža"],
+                    "Mostar": ["Merkez"],
+                    "Tuzla": ["Merkez"]
+                }
+            },
+            "Egypt": {
+                label: "Mısır",
+                cities: {
+                    "Cairo": ["Merkez", "Nasr City", "Giza", "Maadi"],
+                    "Alexandria": ["Merkez", "Montaza", "Sidi Gaber"]
+                }
+            },
+            "Australia": {
+                label: "Avustralya",
+                cities: {
+                    "Sydney": ["Merkez", "Auburn", "Lakemba", "Parramatta"],
+                    "Melbourne": ["Merkez", "Broadmeadows", "Coburg", "Dandenong"]
+                }
+            },
+            "Japan": {
+                label: "Japonya",
+                cities: {
+                    "Tokyo": ["Shibuya", "Shinjuku", "Minato", "Setagaya"],
+                    "Osaka": ["Merkez", "Namba", "Umeda"]
+                }
+            },
+            "Italy": {
+                label: "İtalya",
+                cities: {
+                    "Rome": ["Merkez", "Prati", "Eur"],
+                    "Milan": ["Merkez", "Sesto San Giovanni", "Navigli"],
+                    "Turin": ["Merkez", "San Salvario"]
+                }
+            },
+            "Spain": {
+                label: "İspanya",
+                cities: {
+                    "Madrid": ["Merkez", "Tetuán", "Lavapiés"],
+                    "Barcelona": ["Merkez", "El Raval", "Eixample"],
+                    "Granada": ["Merkez", "Albaicín"]
+                }
+            },
+            "Sweden": {
+                label: "İsveç",
+                cities: {
+                    "Stockholm": ["Merkez", "Kista", "Fittja"],
+                    "Gothenburg": ["Merkez", "Angered"],
+                    "Malmö": ["Merkez", "Rosengård"]
+                }
+            },
+            "Norway": {
+                label: "Norveç",
+                cities: {
+                    "Oslo": ["Merkez", "Grønland", "Stovner"],
+                    "Bergen": ["Merkez"]
+                }
+            },
+            "Denmark": {
+                label: "Danimarka",
+                cities: {
+                    "Copenhagen": ["Merkez", "Nørrebro", "Valby"],
+                    "Aarhus": ["Merkez", "Brabrand"]
+                }
+            },
+            "Indonesia": {
+                label: "Endonezya",
+                cities: {
+                    "Jakarta": ["Merkez", "South Jakarta", "East Jakarta"],
+                    "Surabaya": ["Merkez"]
+                }
+            },
+            "Malaysia": {
+                label: "Malezya",
+                cities: {
+                    "Kuala Lumpur": ["Merkez", "Bukit Bintang", "Putrajaya"],
+                    "Penang": ["George Town"]
+                }
+            },
+            "Russia": {
+                label: "Rusya",
+                cities: {
+                    "Moscow": ["Merkez", "Arbat", "Tverskoy"],
+                    "Kazan": ["Merkez", "Vakhitovsky"]
+                }
+            }
+        };
+
+        // ==========================================
+        // 2. SABİTLER VE UYGULAMA DURUMU (STATE)
+        // ==========================================
+        const MONTH_NAMES_TR = [
+            "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
+            "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"
+        ];
+        const DAY_NAMES_TR = [
+            "Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
+        ];
+
+        const VALID_SOUNDS = ["davul", "sabahezani", "ramazan", "ramazan2", "AksamEzani", "ozel"];
+        const STORAGE_LOC_KEY = "imsakiye2027_location_v1";
+        const STORAGE_NOTIF_KEY = "imsakiye2027_notif_v3";
+
+        let savedLocation = { country: "Turkey", city: "Kocaeli", district: "İzmit" };
+        let notifSettings = {
+            imsakEnabled: false,
+            imsakOffset: 0,
+            imsakSound: "davul",
+            iftarEnabled: false,
+            iftarSound: "AksamEzani"
+        };
+
+        let activeDate = new Date();
+        let todayTimings = null;
+        let ramadanDays = [];
+        let countdownInterval = null;
+        let currentNextPrayerKey = null;
+        let lastCountdownText = "--:--:--";
+        let lastTriggeredAlarmKey = null;
+
+        // ==========================================
+        // 3. AYAR YÜKLEME / KAYDETME
+        // ==========================================
+        function loadSavedSettings() {
+            try {
+                const rawLoc = localStorage.getItem(STORAGE_LOC_KEY);
+                if (rawLoc) {
+                    const parsed = JSON.parse(rawLoc);
+                    if (parsed.country && WORLD_LOCATIONS[parsed.country]) {
+                        savedLocation = parsed;
+                    }
+                }
+            } catch (e) {}
+
+            try {
+                const rawNotif = localStorage.getItem(STORAGE_NOTIF_KEY);
+                if (rawNotif) {
+                    const parsed = JSON.parse(rawNotif);
+                    notifSettings = { ...notifSettings, ...parsed };
+                }
+            } catch (e) {}
+
+            if (!VALID_SOUNDS.includes(notifSettings.imsakSound)) {
+                notifSettings.imsakSound = "davul";
+            }
+            if (!VALID_SOUNDS.includes(notifSettings.iftarSound)) {
+                notifSettings.iftarSound = "AksamEzani";
+            }
+
+            updateLocationHeader();
+            applyNotifSettingsToUI();
+        }
+
+        function saveLocation(country, city, district) {
+            savedLocation = { country, city, district };
+            try {
+                localStorage.setItem(STORAGE_LOC_KEY, JSON.stringify(savedLocation));
+            } catch (e) {}
+            updateLocationHeader();
+        }
+
+        function updateLocationHeader() {
+            const countryLabel = WORLD_LOCATIONS[savedLocation.country]?.label || savedLocation.country;
+            const locEl = document.getElementById("activeLocationLabel");
+            if (locEl) locEl.textContent = `${savedLocation.district}, ${savedLocation.city} • ${countryLabel}`;
+            const bayramNote = document.getElementById("bayramLocationNote");
+            if (bayramNote) {
+                bayramNote.textContent = `${savedLocation.district}, ${savedLocation.city} için tahmini bayram namazı saati (Güneş doğuşundan ~42 dk sonra)`;
+            }
+        }
+
+        function applyNotifSettingsToUI() {
+            const imsakEn = document.getElementById("imsakNotifEnabled");
+            const imsakOff = document.getElementById("imsakOffsetSelect");
+            const imsakSnd = document.getElementById("imsakSoundSelect");
+            const iftarEn = document.getElementById("iftarNotifEnabled");
+            const iftarSnd = document.getElementById("iftarSoundSelect");
+
+            if (imsakEn) imsakEn.checked = !!notifSettings.imsakEnabled;
+            if (imsakOff) imsakOff.value = String(notifSettings.imsakOffset ?? 0);
+            if (imsakSnd) imsakSnd.value = VALID_SOUNDS.includes(notifSettings.imsakSound) ? notifSettings.imsakSound : "davul";
+            if (iftarEn) iftarEn.checked = !!notifSettings.iftarEnabled;
+            if (iftarSnd) iftarSnd.value = VALID_SOUNDS.includes(notifSettings.iftarSound) ? notifSettings.iftarSound : "AksamEzani";
+            toggleCustomAudioBoxes();
+        }
+
+        function saveNotifSettings() {
+            notifSettings = {
+                imsakEnabled: !!document.getElementById("imsakNotifEnabled")?.checked,
+                imsakOffset: parseInt(document.getElementById("imsakOffsetSelect")?.value || "0", 10),
+                imsakSound: document.getElementById("imsakSoundSelect")?.value || "davul",
+                iftarEnabled: !!document.getElementById("iftarNotifEnabled")?.checked,
+                iftarSound: document.getElementById("iftarSoundSelect")?.value || "AksamEzani"
+            };
+            try {
+                localStorage.setItem(STORAGE_NOTIF_KEY, JSON.stringify(notifSettings));
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 4. ARKA PLAN YILDIZLARI VE BAŞLATMA
+        // ==========================================
+        function createStars() {
+            const container = document.getElementById("starsContainer");
+            if (!container) return;
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < 65; i++) {
+                const s = document.createElement("div");
+                s.className = "star";
+                const size = (Math.random() * 2.2 + 1).toFixed(1);
+                s.style.width = `${size}px`;
+                s.style.height = `${size}px`;
+                s.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+                s.style.top = `${(Math.random() * 68).toFixed(2)}%`;
+                s.style.setProperty("--dur", `${(Math.random() * 4 + 2.5).toFixed(1)}s`);
+                s.style.setProperty("--delay", `${(Math.random() * 4).toFixed(1)}s`);
+                frag.appendChild(s);
+            }
+            container.appendChild(frag);
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            createStars();
+            loadSavedSettings();
+            initDropdowns();
+            setupEventListeners();
+            setupTabs();
+            initZikirmatik();
+            refreshCustomAudioLabels();
+            if (window.lucide) lucide.createIcons();
+            loadAllData(savedLocation.country, savedLocation.city, savedLocation.district);
+        });
+
+        // ==========================================
+        // 5. GERÇEK MP3 + INDEXEDDB SES MOTORU
+        // ==========================================
+        let currentAudioEl = null;
+        let currentAudioUrl = null;
+
+        const AudioStore = {
+            dbName: "imsakiye2027_audio_db",
+            storeName: "sounds",
+            open() {
+                return new Promise((resolve, reject) => {
+                    const req = indexedDB.open(this.dbName, 1);
+                    req.onupgradeneeded = (e) => {
+                        const db = e.target.result;
+                        if (!db.objectStoreNames.contains(this.storeName)) {
+                            db.createObjectStore(this.storeName);
+                        }
+                    };
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            },
+            async save(key, file) {
+                const db = await this.open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(this.storeName, "readwrite");
+                    tx.objectStore(this.storeName).put({ blob: file, name: file.name }, key);
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            },
+            async get(key) {
+                const db = await this.open();
+                return new Promise((resolve, reject) => {
+                    const tx = db.transaction(this.storeName, "readonly");
+                    const req = tx.objectStore(this.storeName).get(key);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => reject(req.error);
+                });
+            }
+        };
+
+        function toggleCustomAudioBoxes() {
+            const imsakVal = document.getElementById("imsakSoundSelect")?.value;
+            const iftarVal = document.getElementById("iftarSoundSelect")?.value;
+            document.getElementById("imsakCustomAudioBox")?.classList.toggle("hidden", imsakVal !== "ozel");
+            document.getElementById("iftarCustomAudioBox")?.classList.toggle("hidden", iftarVal !== "ozel");
+        }
+
+        async function refreshCustomAudioLabels() {
+            try {
+                const imsakSaved = await AudioStore.get("imsak");
+                const iftarSaved = await AudioStore.get("iftar");
+                const imsakEl = document.getElementById("imsakCustomFileName");
+                const iftarEl = document.getElementById("iftarCustomFileName");
+                if (imsakEl) imsakEl.textContent = imsakSaved ? imsakSaved.name : "Dosya seçilmedi";
+                if (iftarEl) iftarEl.textContent = iftarSaved ? iftarSaved.name : "Dosya seçilmedi";
+            } catch (e) {}
+        }
+
+        function setStopButtonsVisible(visible) {
+            document.getElementById("stopImsakSoundBtn")?.classList.toggle("hidden", !visible);
+            document.getElementById("stopIftarSoundBtn")?.classList.toggle("hidden", !visible);
+        }
+
+        function stopAlarmSound() {
+            if (currentAudioEl) {
+                try {
+                    currentAudioEl.onended = null;
+                    currentAudioEl.onerror = null;
+                    currentAudioEl.pause();
+                    currentAudioEl.currentTime = 0;
+                } catch (e) {}
+                currentAudioEl = null;
+            }
+            if (currentAudioUrl) {
+                URL.revokeObjectURL(currentAudioUrl);
+                currentAudioUrl = null;
+            }
+            setStopButtonsVisible(false);
+        }
+
+        function playAlarmSound(type, slot = "imsak") {
+            stopAlarmSound();
+
+            if (type === "ozel") {
+                AudioStore.get(slot).then((saved) => {
+                    if (saved && saved.blob) {
+                        currentAudioUrl = URL.createObjectURL(saved.blob);
+                        currentAudioEl = new Audio(currentAudioUrl);
+                        currentAudioEl.volume = 1.0;
+                        currentAudioEl.onended = () => stopAlarmSound();
+                        setStopButtonsVisible(true);
+                        currentAudioEl.play().catch(() => {
+                            stopAlarmSound();
+                            showAlarmToast("Ses Çalınamadı", "Seçilen MP3 dosyası oynatılamadı.");
+                        });
+                    } else {
+                        showAlarmToast("MP3 Dosyası Seçilmedi", "Lütfen 'Cihazdan MP3 Seç' butonuna basarak bir ses dosyası yükleyin.");
+                    }
+                }).catch(() => {
+                    showAlarmToast("Ses Çalınamadı", "Seçilen MP3 dosyası okunamadı.");
+                });
+                return;
+            }
+
+            const safeType = VALID_SOUNDS.includes(type) ? type : "davul";
+            const fileName = `${safeType}.mp3`;
+            const paths = [`./${fileName}`, `./sesler/${fileName}`];
+
+            const tryIndex = (idx) => {
+                if (idx >= paths.length) {
+                    stopAlarmSound();
+                    showAlarmToast("Ses Dosyası Bulunamadı", `"${fileName}" dosyası bulunamadı.`);
+                    return;
+                }
+
+                let failed = false;
+                const audio = new Audio(paths[idx]);
+                audio.preload = "auto";
+                audio.volume = 1.0;
+                currentAudioEl = audio;
+                setStopButtonsVisible(true);
+
+                const handleFailure = () => {
+                    if (failed || currentAudioEl !== audio) return;
+                    failed = true;
+                    tryIndex(idx + 1);
+                };
+
+                audio.onended = () => stopAlarmSound();
+                audio.onerror = handleFailure;
+
+                const playPromise = audio.play();
+                if (playPromise && typeof playPromise.catch === "function") {
+                    playPromise.catch(handleFailure);
+                }
+            };
+
+            tryIndex(0);
+        }
+
+        function showAlarmToast(title, text) {
+            const toast = document.getElementById("alarmToast");
+            document.getElementById("alarmToastTitle").textContent = title;
+            document.getElementById("alarmToastText").textContent = text;
+            toast.classList.remove("hidden");
+            if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+                try {
+                    new Notification(title, { body: text });
+                } catch (e) {}
+            }
+        }
+
+        // ==========================================
+        // 6. DROPDOWN VE OLAY DİNLEYİCİLER
+        // ==========================================
+        function initDropdowns() {
+            const countrySelect = document.getElementById("countrySelect");
+            const countryKeys = Object.keys(WORLD_LOCATIONS).sort((a, b) => {
+                if (a === "Turkey") return -1;
+                if (b === "Turkey") return 1;
+                return WORLD_LOCATIONS[a].label.localeCompare(WORLD_LOCATIONS[b].label, "tr");
+            });
+            countrySelect.innerHTML = countryKeys
+                .map((key) => `<option value="${key}">${WORLD_LOCATIONS[key].label}</option>`)
+                .join("");
+            countrySelect.value = savedLocation.country;
+            populateCities(savedLocation.country, savedLocation.city, savedLocation.district);
+        }
+
+        function populateCities(countryKey, selectedCity, selectedDistrict) {
+            const citySelect = document.getElementById("citySelect");
+            const citiesObj = WORLD_LOCATIONS[countryKey]?.cities || {};
+            const cityKeys = Object.keys(citiesObj).sort((a, b) => a.localeCompare(b, "tr"));
+            citySelect.innerHTML = cityKeys.map((c) => `<option value="${c}">${c}</option>`).join("");
+            const finalCity = selectedCity && citiesObj[selectedCity] ? selectedCity : cityKeys[0];
+            citySelect.value = finalCity;
+            populateDistricts(countryKey, finalCity, selectedDistrict);
+        }
+
+        function populateDistricts(countryKey, cityKey, selectedDistrict) {
+            const districtSelect = document.getElementById("districtSelect");
+            const districts = WORLD_LOCATIONS[countryKey]?.cities[cityKey] || [];
+            districtSelect.innerHTML = districts.map((d) => `<option value="${d}">${d}</option>`).join("");
+            districtSelect.value = selectedDistrict && districts.includes(selectedDistrict) ? selectedDistrict : districts[0];
+        }
+
+        function setupEventListeners() {
+            const modal = document.getElementById("settingsModal");
+            const countrySelect = document.getElementById("countrySelect");
+            const citySelect = document.getElementById("citySelect");
+            const districtSelect = document.getElementById("districtSelect");
+            const menuOverlay = document.getElementById("sideMenuOverlay");
+            const menuDrawer = document.getElementById("sideMenuDrawer");
+
+            const openSideMenu = () => {
+                menuOverlay.classList.remove("hidden");
+                requestAnimationFrame(() => {
+                    menuDrawer.classList.remove("translate-x-full");
+                });
+            };
+
+            const closeSideMenu = () => {
+                menuDrawer.classList.add("translate-x-full");
+                setTimeout(() => {
+                    menuOverlay.classList.add("hidden");
+                }, 220);
+            };
+
+            document.getElementById("openMenuBtn").addEventListener("click", openSideMenu);
+            document.getElementById("closeMenuBtn").addEventListener("click", closeSideMenu);
+            menuOverlay.addEventListener("click", (e) => {
+                if (e.target === menuOverlay) closeSideMenu();
+            });
+
+            document.getElementById("menuSettingsBtn").addEventListener("click", () => {
+                closeSideMenu();
+                countrySelect.value = savedLocation.country;
+                populateCities(savedLocation.country, savedLocation.city, savedLocation.district);
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+            });
+
+            document.querySelectorAll(".menu-nav-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const target = btn.getAttribute("data-menu-tab");
+                    closeSideMenu();
+                    switchActiveTab(target);
+                });
+            });
+
+            document.getElementById("closeSettingsBtn").addEventListener("click", () => {
+                stopAlarmSound();
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+            });
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) {
+                    stopAlarmSound();
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                }
+            });
+
+            countrySelect.addEventListener("change", () => {
+                populateCities(countrySelect.value);
+            });
+
+            citySelect.addEventListener("change", () => {
+                populateDistricts(countrySelect.value, citySelect.value);
+            });
+
+            document.getElementById("saveLocationBtn").addEventListener("click", () => {
+                stopAlarmSound();
+                saveLocation(countrySelect.value, citySelect.value, districtSelect.value);
+                saveNotifSettings();
+                if ((notifSettings.imsakEnabled || notifSettings.iftarEnabled) && typeof Notification !== "undefined" && Notification.permission === "default") {
+                    Notification.requestPermission().catch(() => {});
+                }
+                modal.classList.add("hidden");
+                modal.classList.remove("flex");
+                activeDate = new Date();
+                loadAllData(savedLocation.country, savedLocation.city, savedLocation.district);
+            });
+
+            document.getElementById("testImsakSoundBtn").addEventListener("click", () => {
+                playAlarmSound(document.getElementById("imsakSoundSelect").value, "imsak");
+            });
+
+            document.getElementById("testIftarSoundBtn").addEventListener("click", () => {
+                playAlarmSound(document.getElementById("iftarSoundSelect").value, "iftar");
+            });
+
+            document.getElementById("stopImsakSoundBtn").addEventListener("click", stopAlarmSound);
+            document.getElementById("stopIftarSoundBtn").addEventListener("click", stopAlarmSound);
+
+            document.getElementById("imsakSoundSelect").addEventListener("change", toggleCustomAudioBoxes);
+            document.getElementById("iftarSoundSelect").addEventListener("change", toggleCustomAudioBoxes);
+
+            document.getElementById("imsakCustomFile").addEventListener("change", async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                try {
+                    await AudioStore.save("imsak", file);
+                    document.getElementById("imsakCustomFileName").textContent = file.name;
+                } catch (err) {
+                    showAlarmToast("Kayıt Hatası", "Ses dosyası tarayıcıya kaydedilemedi.");
+                }
+            });
+
+            document.getElementById("iftarCustomFile").addEventListener("change", async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                try {
+                    await AudioStore.save("iftar", file);
+                    document.getElementById("iftarCustomFileName").textContent = file.name;
+                } catch (err) {
+                    showAlarmToast("Kayıt Hatası", "Ses dosyası tarayıcıya kaydedilemedi.");
+                }
+            });
+
+            document.getElementById("closeAlarmToast").addEventListener("click", () => {
+                stopAlarmSound();
+                document.getElementById("alarmToast").classList.add("hidden");
+            });
+
+            document.querySelectorAll(".back-to-today-btn").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    showDailyTab();
+                });
+            });
+
+            document.getElementById("prevDayBtn").addEventListener("click", () => {
+                activeDate.setDate(activeDate.getDate() - 1);
+                loadSingleDay(activeDate, savedLocation.country, savedLocation.city, savedLocation.district);
+            });
+
+            document.getElementById("nextDayBtn").addEventListener("click", () => {
+                activeDate.setDate(activeDate.getDate() + 1);
+                loadSingleDay(activeDate, savedLocation.country, savedLocation.city, savedLocation.district);
+            });
+
+            document.getElementById("goTodayBtn").addEventListener("click", () => {
+                activeDate = new Date();
+                if (todayTimings) {
+                    renderDailyView(todayTimings);
+                } else {
+                    loadSingleDay(activeDate, savedLocation.country, savedLocation.city, savedLocation.district);
+                }
+            });
+        }
+
+        // ==========================================
+        // 7. SEKME YÖNETİMİ
+        // ==========================================
+        function switchActiveTab(target) {
+            const contents = document.querySelectorAll(".tab-content");
+            contents.forEach((c) => c.classList.add("hidden"));
+            const activeEl = document.getElementById(`tab-${target}`);
+            if (activeEl) activeEl.classList.remove("hidden");
+
+            document.querySelectorAll(".menu-nav-btn").forEach((btn) => {
+                const isMatch = btn.getAttribute("data-menu-tab") === target;
+                if (isMatch) {
+                    btn.classList.add("bg-ramadan-gold/20", "border", "border-ramadan-gold/40", "text-ramadan-goldLight");
+                    btn.classList.remove("glass-card", "text-slate-200");
+                } else {
+                    btn.classList.remove("bg-ramadan-gold/20", "border", "border-ramadan-gold/40", "text-ramadan-goldLight");
+                    btn.classList.add("glass-card", "text-slate-200");
+                }
+            });
+
+            if (target !== "zikirmatik") {
+                stopZikirAuto();
+            }
+
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function showDailyTab() {
+            switchActiveTab("daily");
+        }
+
+        function setupTabs() {
+            switchActiveTab("daily");
+        }
+
+        // ==========================================
+        // 8. VERİ ÇEKME (DİYANET METODU = 13) + YEDEK
+        // ==========================================
+        async function loadAllData(country, city, district) {
+            const badge = document.getElementById("dataSourceBadge");
+            if (badge) badge.textContent = "Vakitler güncelleniyor...";
+
+            await Promise.all([
+                loadSingleDay(new Date(), country, city, district, true),
+                loadRamadan2027(country, city, district)
+            ]);
+        }
+
+        async function loadSingleDay(dateObj, country, city, district, isInitialToday = false) {
+            const d = dateObj.getDate();
+            const m = dateObj.getMonth() + 1;
+            const y = dateObj.getFullYear();
+            const address = `${district}, ${city}, ${country}`;
+            const url = `https://api.aladhan.com/v1/timingsByAddress/${d}-${m}-${y}?address=${encodeURIComponent(address)}&method=13`;
+
+            let dayData = null;
+            let fromApi = false;
+
+            try {
+                const res = await fetch(url);
+                if (res.ok) {
+                    const json = await res.json();
+                    if (json && json.data && json.data.timings) {
+                        const t = json.data.timings;
+                        const clean = (s) => s.split(" ")[0];
+                        dayData = {
+                            dateObj: new Date(dateObj),
+                            dateStr: formatTurkishDate(dateObj),
+                            imsak: clean(t.Fajr),
+                            gunes: clean(t.Sunrise),
+                            ogle: clean(t.Dhuhr),
+                            ikindi: clean(t.Asr),
+                            aksam: clean(t.Maghrib),
+                            yatsi: clean(t.Isha)
+                        };
+                        fromApi = true;
+                    }
+                }
+            } catch (e) {}
+
+            if (!dayData) {
+                dayData = generateFallbackDay(dateObj, city);
+            }
+
+            if (isInitialToday || isSameDate(dateObj, new Date())) {
+                todayTimings = dayData;
+                startLiveCountdown();
+            }
+
+            renderDailyView(dayData);
+
+            const badge = document.getElementById("dataSourceBadge");
+            if (badge) {
+                badge.textContent = fromApi ? "Canlı Diyanet Verisi" : "Çevrimdışı Tahmini Veri";
+            }
+        }
+
+        async function loadRamadan2027(country, city, district) {
+            const address = `${district}, ${city}, ${country}`;
+            const febUrl = `https://api.aladhan.com/v1/calendarByAddress/2027/2?address=${encodeURIComponent(address)}&method=13`;
+            const marUrl = `https://api.aladhan.com/v1/calendarByAddress/2027/3?address=${encodeURIComponent(address)}&method=13`;
+
+            let loaded = false;
+            let bayramSunrise = null;
+
+            try {
+                const [febRes, marRes] = await Promise.all([fetch(febUrl), fetch(marUrl)]);
+                if (febRes.ok && marRes.ok) {
+                    const febJson = await febRes.json();
+                    const marJson = await marRes.json();
+                    const allDays = [...(febJson.data || []), ...(marJson.data || [])];
+                    const parsed = [];
+                    let rDay = 1;
+                    const cleanTime = (t) => t.split(" ")[0];
+
+                    for (const item of allDays) {
+                        const gDay = parseInt(item.date.gregorian.day, 10);
+                        const gMonth = item.date.gregorian.month.number;
+
+                        if ((gMonth === 2 && gDay >= 8) || (gMonth === 3 && gDay <= 8)) {
+                            const dt = new Date(2027, gMonth - 1, gDay);
+                            parsed.push({
+                                ramadanDay: rDay,
+                                hijriLabel: `${rDay} Ramazan`,
+                                gregorianDateObj: dt,
+                                dateStr: formatTurkishDate(dt),
+                                shortDate: `${gDay} ${MONTH_NAMES_TR[gMonth - 1]}`,
+                                compactDate: `${gDay} ${MONTH_NAMES_TR[gMonth - 1].slice(0, 3)}`,
+                                imsak: cleanTime(item.timings.Fajr),
+                                gunes: cleanTime(item.timings.Sunrise),
+                                ogle: cleanTime(item.timings.Dhuhr),
+                                ikindi: cleanTime(item.timings.Asr),
+                                aksam: cleanTime(item.timings.Maghrib),
+                                yatsi: cleanTime(item.timings.Isha)
+                            });
+                            rDay++;
+                        }
+                        if (gMonth === 3 && gDay === 9) {
+                            bayramSunrise = cleanTime(item.timings.Sunrise);
+                        }
+                    }
+
+                    if (parsed.length === 29) {
+                        ramadanDays = parsed;
+                        loaded = true;
+                    }
+                }
+            } catch (e) {}
+
+            if (!loaded) {
+                ramadanDays = generateFallbackTimings(country, city);
+                bayramSunrise = ramadanDays[ramadanDays.length - 1]?.gunes || "07:15";
+            }
+
+            updateBayramTime(bayramSunrise || "07:15");
+            renderMonthlyTable();
+        }
+
+        // ==========================================
+        // 9. EKRANA ÇİZİM (RENDER) FONKSİYONLARI
+        // ==========================================
+        function renderDailyView(day) {
+            if (!day) return;
+
+            const isToday = isSameDate(day.dateObj, new Date());
+            const heading = document.getElementById("dailyDateHeading");
+            const badge = document.getElementById("dailyHijriBadge");
+            const goTodayBtn = document.getElementById("goTodayBtn");
+
+            if (heading) heading.textContent = day.dateStr;
+            if (goTodayBtn) {
+                if (isToday) goTodayBtn.classList.add("hidden");
+                else goTodayBtn.classList.remove("hidden");
+            }
+
+            const matchedRamadan = ramadanDays.find((r) => isSameDate(r.gregorianDateObj, day.dateObj));
+            if (badge) {
+                if (matchedRamadan) {
+                    const special = getSpecialDayLabel(matchedRamadan.ramadanDay);
+                    badge.textContent = `${matchedRamadan.hijriLabel} 1448${special ? " • " + special : ""}`;
+                } else {
+                    badge.textContent = isToday ? "Bugünün Namaz Vakitleri" : "Seçili Günün Namaz Vakitleri";
+                }
+            }
+
+            const prayers = [
+                { key: "imsak", label: "İmsak", sub: "Sahur", time: day.imsak, icon: "moon", accent: "text-ramadan-gold" },
+                { key: "gunes", label: "Güneş", sub: "Doğuş", time: day.gunes, icon: "sunrise", accent: "text-amber-300" },
+                { key: "ogle", label: "Öğle", sub: "Vakti", time: day.ogle, icon: "sun", accent: "text-yellow-200" },
+                { key: "ikindi", label: "İkindi", sub: "Vakti", time: day.ikindi, icon: "cloud-sun", accent: "text-orange-300" },
+                { key: "aksam", label: "Akşam", sub: "İftar", time: day.aksam, icon: "sunset", accent: "text-emerald-300" },
+                { key: "yatsi", label: "Yatsı", sub: "Teravih", time: day.yatsi, icon: "stars", accent: "text-indigo-300" }
+            ];
+
+            const grid = document.getElementById("dailyPrayersGrid");
+            if (grid) {
+                grid.innerHTML = prayers.map((p) => {
+                    const isActive = isToday && currentNextPrayerKey === p.key;
+                    const bottomContent = isActive
+                        ? `<div class="mt-1.5 inline-flex items-center justify-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ramadan-gold/20 border border-ramadan-gold/45 font-mono text-xs sm:text-sm font-extrabold text-ramadan-goldLight tracking-tight">
+                               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                               <span id="countdownTimer">${lastCountdownText}</span>
+                           </div>`
+                        : `<div class="text-[10px] uppercase tracking-wider text-slate-400 mt-1">${p.sub}</div>`;
+                    return `
+                        <div class="rounded-2xl p-3.5 sm:p-4 text-center transition ${isActive ? "prayer-card-active" : "glass-card"}">
+                            <div class="flex items-center justify-center gap-1.5 text-xs font-semibold ${p.accent} mb-1">
+                                <i data-lucide="${p.icon}" class="w-3.5 h-3.5"></i>
+                                <span>${p.label}</span>
+                            </div>
+                            <div class="font-mono text-xl sm:text-2xl font-extrabold text-white tracking-tight">${p.time}</div>
+                            ${bottomContent}
+                        </div>
+                    `;
+                }).join("");
+                if (window.lucide) lucide.createIcons();
+            }
+
+            const durEl = document.getElementById("fastingDurationLabel");
+            if (durEl) {
+                const dur = calcTimeDiffText(day.imsak, day.aksam);
+                durEl.innerHTML = `<i data-lucide="clock" class="w-3.5 h-3.5 text-ramadan-gold"></i><span>Oruç / İmsak–İftar Süresi: <strong class="text-white">${dur}</strong></span>`;
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function renderMonthlyTable() {
+            const tbody = document.getElementById("monthlyTableBody");
+            if (!tbody) return;
+
+            const todayStart = new Date();
+            todayStart.setHours(0, 0, 0, 0);
+
+            tbody.innerHTML = ramadanDays.map((day, idx) => {
+                const special = getSpecialDayLabel(day.ramadanDay);
+                const dayStart = new Date(day.gregorianDateObj);
+                dayStart.setHours(0, 0, 0, 0);
+
+                const isToday = dayStart.getTime() === todayStart.getTime();
+                const isPast = dayStart.getTime() < todayStart.getTime();
+                const hijriText = day.hijriLabel || `${day.ramadanDay} Ramazan`;
+
+                let rowClass = "";
+                if (isToday) {
+                    rowClass = "bg-ramadan-gold/20 ring-1 ring-inset ring-ramadan-gold/75 border-l-2 border-l-ramadan-gold";
+                } else if (isPast) {
+                    rowClass = idx % 2 === 0
+                        ? "bg-emerald-950/45 border-l-2 border-l-emerald-500/70"
+                        : "bg-emerald-900/30 border-l-2 border-l-emerald-500/70";
+                } else if (special) {
+                    rowClass = "bg-ramadan-gold/10 border-l-2 border-l-ramadan-gold/60";
+                } else {
+                    rowClass = idx % 2 === 0 ? "bg-ramadan-950/60" : "bg-[#0f2544]/70";
+                }
+
+                const mutedTimeClass = isPast ? "text-emerald-200/70" : "text-slate-200";
+                const imsakClass = isPast ? "text-emerald-300/85" : "text-ramadan-gold";
+                const iftarClass = isPast ? "text-emerald-300/90" : "text-emerald-300";
+
+                return `
+                    <tr onclick="selectDayFromTable(${idx})" class="cursor-pointer transition hover:bg-ramadan-gold/15 ${rowClass}">
+                        <td class="py-2 px-1 sm:py-3 sm:px-4 font-semibold ${isPast ? "text-emerald-300" : "text-ramadan-goldLight"} text-center sm:text-left whitespace-nowrap">
+                            <span class="sm:hidden">
+                                ${isPast ? `<span class="text-emerald-400 mr-0.5">✓</span>` : ""}${day.ramadanDay}${special ? `<span class="text-ramadan-gold ml-0.5">★</span>` : ""}
+                            </span>
+                            <span class="hidden sm:inline">
+                                ${isPast ? `<span class="text-emerald-400 mr-1">✓</span>` : ""}${hijriText}
+                                ${special ? `<span class="ml-1.5 inline-block px-1.5 py-0.5 text-[10px] rounded bg-ramadan-gold/20 text-ramadan-gold border border-ramadan-gold/40">${special}</span>` : ""}
+                            </span>
+                        </td>
+                        <td class="py-2 px-0.5 sm:py-3 sm:px-4 ${isPast ? "text-emerald-200/75" : "text-slate-300"} text-center sm:text-left whitespace-nowrap">
+                            <span class="sm:hidden">${day.compactDate || day.shortDate}</span>
+                            <span class="hidden sm:inline">${day.shortDate}</span>
+                        </td>
+                        <td class="py-2 px-0.5 sm:py-3 sm:px-4 text-center font-mono font-semibold ${imsakClass}">${day.imsak}</td>
+                        <td class="py-2 px-0.5 sm:py-3 sm:px-4 text-center font-mono ${mutedTimeClass}">${day.gunes}</td>
+                        <td class="py-2 px-0.5 sm:py-3 sm:px-4 text-center font-mono ${mutedTimeClass}">${day.ogle}</td>
+                        <td class="py-2 px-0.5 sm:py-3 sm:px-4 text-center font-mono ${mutedTimeClass}">${day.ikindi}</td>
+                        <td class="py-2 px-0.5 sm:py-3 sm:px-4 text-center font-mono font-semibold ${iftarClass}">${day.aksam}</td>
+                        <td class="py-2 px-0.5 sm:py-3 sm:px-4 text-center font-mono ${mutedTimeClass}">${day.yatsi}</td>
+                    </tr>
+                `;
+            }).join("") + `
+                <tr class="bg-emerald-950/55 border-t border-emerald-500/35">
+                    <td class="py-2.5 px-1 sm:py-3 sm:px-4 font-semibold text-emerald-300 text-center sm:text-left whitespace-nowrap">
+                        <span class="sm:hidden">Bayram</span>
+                        <span class="hidden sm:inline">
+                            1 Şevval
+                            <span class="ml-1.5 inline-block px-1.5 py-0.5 text-[10px] rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">Ramazan Bayramı</span>
+                        </span>
+                    </td>
+                    <td class="py-2.5 px-0.5 sm:py-3 sm:px-4 text-emerald-200/85 text-center sm:text-left whitespace-nowrap">9 Mar</td>
+                    <td colspan="6" class="py-2.5 px-1 sm:py-3 sm:px-4 text-center text-[10.5px] sm:text-xs text-emerald-300">Ramazan Bayramı 1. Gün • Bayram namazı için Özel Günler'e bakınız.</td>
+                </tr>
+            `;
+        }
+
+        window.selectDayFromTable = function (idx) {
+            const rDay = ramadanDays[idx];
+            if (!rDay) return;
+            activeDate = new Date(rDay.gregorianDateObj);
+            renderDailyView({
+                dateObj: new Date(rDay.gregorianDateObj),
+                dateStr: rDay.dateStr,
+                imsak: rDay.imsak,
+                gunes: rDay.gunes,
+                ogle: rDay.ogle,
+                ikindi: rDay.ikindi,
+                aksam: rDay.aksam,
+                yatsi: rDay.yatsi
+            });
+            showDailyTab();
+        };
+
+        // ==========================================
+        // 10. CANLI GERİ SAYIM VE ALARM KONTROLÜ
+        // ==========================================
+        function startLiveCountdown() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            if (!todayTimings) return;
+
+            const toDateToday = (hhmm, addDays = 0) => {
+                const [h, m] = hhmm.split(":").map(Number);
+                const d = new Date();
+                d.setDate(d.getDate() + addDays);
+                d.setHours(h, m, 0, 0);
+                return d;
+            };
+
+            const update = () => {
+                const now = new Date();
+                const imsakT = toDateToday(todayTimings.imsak);
+                const gunesT = toDateToday(todayTimings.gunes);
+                const ogleT = toDateToday(todayTimings.ogle);
+                const ikindiT = toDateToday(todayTimings.ikindi);
+                const aksamT = toDateToday(todayTimings.aksam);
+                const yatsiT = toDateToday(todayTimings.yatsi);
+
+                let targetTime;
+                let titleText;
+                let subText;
+                let nextKey;
+
+                if (now < imsakT) {
+                    targetTime = imsakT;
+                    titleText = "İmsak'a Kalan Süre";
+                    subText = `Bugünkü İmsak Vakti: ${todayTimings.imsak}`;
+                    nextKey = "imsak";
+                } else if (now < gunesT) {
+                    targetTime = gunesT;
+                    titleText = "Güneş Doğuşuna Kalan Süre";
+                    subText = `Güneş Vakti: ${todayTimings.gunes}`;
+                    nextKey = "gunes";
+                } else if (now < ogleT) {
+                    targetTime = ogleT;
+                    titleText = "Öğle Vaktine Kalan Süre";
+                    subText = `Öğle Ezanı: ${todayTimings.ogle}`;
+                    nextKey = "ogle";
+                } else if (now < ikindiT) {
+                    targetTime = ikindiT;
+                    titleText = "İkindi Vaktine Kalan Süre";
+                    subText = `İkindi Ezanı: ${todayTimings.ikindi}`;
+                    nextKey = "ikindi";
+                } else if (now < aksamT) {
+                    targetTime = aksamT;
+                    titleText = "İftar'a Kalan Süre";
+                    subText = `Akşam (İftar) Vakti: ${todayTimings.aksam}`;
+                    nextKey = "aksam";
+                } else if (now < yatsiT) {
+                    targetTime = yatsiT;
+                    titleText = "Yatsı Vaktine Kalan Süre";
+                    subText = `Yatsı Ezanı: ${todayTimings.yatsi}`;
+                    nextKey = "yatsi";
+                } else {
+                    targetTime = toDateToday(todayTimings.imsak, 1);
+                    titleText = "İmsak'a Kalan Süre";
+                    subText = `Sonraki İmsak Vakti: ~${todayTimings.imsak}`;
+                    nextKey = "imsak";
+                }
+
+                const diffSec = Math.max(0, Math.floor((targetTime - now) / 1000));
+                const hh = String(Math.floor(diffSec / 3600)).padStart(2, "0");
+                const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, "0");
+                const ss = String(diffSec % 60).padStart(2, "0");
+                lastCountdownText = `${hh}:${mm}:${ss}`;
+
+                if (currentNextPrayerKey !== nextKey) {
+                    currentNextPrayerKey = nextKey;
+                    if (isSameDate(activeDate, now)) {
+                        renderDailyView(todayTimings);
+                    }
+                }
+
+                const timerEl = document.getElementById("countdownTimer");
+                if (timerEl) timerEl.textContent = lastCountdownText;
+
+                const dateKey = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+                if (notifSettings.imsakEnabled) {
+                    const imsakAlarmTime = new Date(imsakT.getTime() - notifSettings.imsakOffset * 60000);
+                    const alarmKey = `imsak-${dateKey}-${notifSettings.imsakOffset}`;
+                    if (Math.abs(now - imsakAlarmTime) < 1500 && lastTriggeredAlarmKey !== alarmKey) {
+                        lastTriggeredAlarmKey = alarmKey;
+                        playAlarmSound(notifSettings.imsakSound, "imsak");
+                        const msg = notifSettings.imsakOffset === 0
+                            ? `İmsak vakti girdi (${todayTimings.imsak}). Oruca başlama zamanı.`
+                            : `İmsak vaktine ${notifSettings.imsakOffset} dakika kaldı (${todayTimings.imsak}).`;
+                        showAlarmToast("İmsak (Sahur) Hatırlatması", msg);
+                    }
+                }
+
+                if (notifSettings.iftarEnabled) {
+                    const alarmKey = `iftar-${dateKey}`;
+                    if (Math.abs(now - aksamT) < 1500 && lastTriggeredAlarmKey !== alarmKey) {
+                        lastTriggeredAlarmKey = alarmKey;
+                        playAlarmSound(notifSettings.iftarSound, "iftar");
+                        showAlarmToast("İftar Vakti!", `Akşam ezanı vakti (${todayTimings.aksam}). Hayırlı iftarlar.`);
+                    }
+                }
+            };
+
+            update();
+            countdownInterval = setInterval(update, 1000);
+        }
+
+        // ==========================================
+        // 11. YARDIMCI VE YEDEK (FALLBACK) FONKSİYONLAR
+        // ==========================================
+        function getSpecialDayLabel(ramadanDay) {
+            if (ramadanDay === 26) return "Kadir Gecesi";
+            if (ramadanDay === 29) return "Arefe";
+            return "";
+        }
+
+        function updateBayramTime(sunriseStr) {
+            const [h, m] = sunriseStr.split(":").map(Number);
+            const total = h * 60 + m + 42;
+            const bh = String(Math.floor(total / 60) % 24).padStart(2, "0");
+            const bm = String(total % 60).padStart(2, "0");
+            const timeEl = document.getElementById("bayramPrayerTime");
+            const sunEl = document.getElementById("bayramSunriseNote");
+            if (timeEl) timeEl.textContent = `${bh}:${bm}`;
+            if (sunEl) sunEl.textContent = `9 Mart Güneş Doğuşu: ${sunriseStr}`;
+        }
+
+        function formatTurkishDate(dateObj) {
+            return `${dateObj.getDate()} ${MONTH_NAMES_TR[dateObj.getMonth()]} ${dateObj.getFullYear()} ${DAY_NAMES_TR[dateObj.getDay()]}`;
+        }
+
+        function isSameDate(d1, d2) {
+            return d1.getFullYear() === d2.getFullYear() &&
+                d1.getMonth() === d2.getMonth() &&
+                d1.getDate() === d2.getDate();
+        }
+
+        function calcTimeDiffText(startHHMM, endHHMM) {
+            const [sh, sm] = startHHMM.split(":").map(Number);
+            const [eh, em] = endHHMM.split(":").map(Number);
+            let diff = (eh * 60 + em) - (sh * 60 + sm);
+            if (diff < 0) diff += 1440;
+            const h = Math.floor(diff / 60);
+            const m = diff % 60;
+            return `${h} sa ${m} dk`;
+        }
+
+        function addMinutesToClock(h, m, delta) {
+            const total = (h * 60 + m + delta + 1440) % 1440;
+            const hh = Math.floor(total / 60);
+            const mm = total % 60;
+            return `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")}`;
+        }
+
+        function generateFallbackDay(dateObj, city) {
+            const offsetMin = city === "İstanbul" ? 4 : (city === "Ankara" ? -12 : (city === "İzmir" ? 11 : 0));
+            return {
+                dateObj: new Date(dateObj),
+                dateStr: formatTurkishDate(dateObj),
+                imsak: addMinutesToClock(6, 48, offsetMin),
+                gunes: addMinutesToClock(8, 22, offsetMin),
+                ogle: addMinutesToClock(13, 6, offsetMin),
+                ikindi: addMinutesToClock(15, 29, offsetMin),
+                aksam: addMinutesToClock(17, 41, offsetMin),
+                yatsi: addMinutesToClock(19, 10, offsetMin)
+            };
+        }
+
+        function generateFallbackTimings(country, city) {
+            const start = new Date(2027, 1, 8);
+            const days = [];
+            const offsetMin = city === "İstanbul" ? 4 : (city === "Ankara" ? -12 : (city === "İzmir" ? 11 : 0));
+
+            for (let i = 0; i < 29; i++) {
+                const d = new Date(start);
+                d.setDate(start.getDate() + i);
+                days.push({
+                    ramadanDay: i + 1,
+                    hijriLabel: `${i + 1} Ramazan`,
+                    gregorianDateObj: d,
+                    dateStr: formatTurkishDate(d),
+                    shortDate: `${d.getDate()} ${MONTH_NAMES_TR[d.getMonth()]}`,
+                    compactDate: `${d.getDate()} ${MONTH_NAMES_TR[d.getMonth()].slice(0, 3)}`,
+                    imsak: addMinutesToClock(6, 22 - Math.floor(i * 1.4), offsetMin),
+                    gunes: addMinutesToClock(7, 50 - Math.floor(i * 1.2), offsetMin),
+                    ogle: addMinutesToClock(13, 18 - Math.floor(i * 0.1), offsetMin),
+                    ikindi: addMinutesToClock(16, 12 + Math.floor(i * 0.6), offsetMin),
+                    aksam: addMinutesToClock(18, 35 + Math.floor(i * 1.1), offsetMin),
+                    yatsi: addMinutesToClock(19, 55 + Math.floor(i * 1.1), offsetMin)
+                });
+            }
+            return days;
+        }
+
+        // ==========================================
+        // 12. ZİKİRMATİK MODÜLÜ (CİHAZ İÇİ KAYITLI)
+        // ==========================================
+        const ZIKIR_STORAGE_KEY = "imsakiye2027_zikirmatik_v2";
+        const RING_CIRCUMFERENCE = 2 * Math.PI * 116;
+
+        const DEFAULT_ZIKIRS = [
+            {
+                id: "salavat",
+                title: "Salavat",
+                reading: "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed",
+                meaning: "Allah'ım! Efendimiz Muhammed'e ve O'nun âline salât ve selâm eyle.",
+                target: 99,
+                count: 0,
+                round: 1,
+                totalCount: 0,
+                completedRounds: 0,
+                dailyCounts: {},
+                history: [],
+                custom: false
+            },
+            {
+                id: "subhanallah",
+                title: "Sübhânallâh",
+                reading: "Sübhânallâh",
+                meaning: "Allah tüm noksan sıfatlardan münezzehtir.",
+                target: 33,
+                count: 0,
+                round: 1,
+                totalCount: 0,
+                completedRounds: 0,
+                dailyCounts: {},
+                history: [],
+                custom: false
+            },
+            {
+                id: "elhamdulillah",
+                title: "Elhamdülillâh",
+                reading: "Elhamdülillâh",
+                meaning: "Hamd ve övgü yalnızca Allah'a mahsustur.",
+                target: 33,
+                count: 0,
+                round: 1,
+                totalCount: 0,
+                completedRounds: 0,
+                dailyCounts: {},
+                history: [],
+                custom: false
+            },
+            {
+                id: "allahuekber",
+                title: "Allâhu Ekber",
+                reading: "Allâhu Ekber",
+                meaning: "Allah en büyüktür.",
+                target: 33,
+                count: 0,
+                round: 1,
+                totalCount: 0,
+                completedRounds: 0,
+                dailyCounts: {},
+                history: [],
+                custom: false
+            },
+            {
+                id: "estagfirullah",
+                title: "Estağfirullâh",
+                reading: "Estağfirullâh el-Azîm ve etûbü ileyh",
+                meaning: "Yüce Allah'tan bağışlanma diler ve O'na tövbe ederim.",
+                target: 99,
+                count: 0,
+                round: 1,
+                totalCount: 0,
+                completedRounds: 0,
+                dailyCounts: {},
+                history: [],
+                custom: false
+            },
+            {
+                id: "lailaheillallah",
+                title: "Lâ ilâhe illallâh",
+                reading: "Lâ ilâhe illallâhu vahdehû lâ şerîke leh",
+                meaning: "Allah'tan başka ilah yoktur, O tektir, ortağı yoktur.",
+                target: 99,
+                count: 0,
+                round: 1,
+                totalCount: 0,
+                completedRounds: 0,
+                dailyCounts: {},
+                history: [],
+                custom: false
+            },
+            {
+                id: "hasbunallah",
+                title: "Hasbünallâh",
+                reading: "Hasbünallâhu ve ni'mel vekîl",
+                meaning: "Allah bize yeter, O ne güzel vekildir.",
+                target: 99,
+                count: 0,
+                round: 1,
+                totalCount: 0,
+                completedRounds: 0,
+                dailyCounts: {},
+                history: [],
+                custom: false
+            }
+        ];
+
+        let zikirList = [];
+        let activeZikirId = null;
+        let zikirTextMode = "reading";
+        let zikirTextCollapsed = false;
+        let zikirSoundOn = false;
+        let zikirVibrateOn = true;
+        let zikirAutoTimer = null;
+        let zikirAutoIntervalSec = 2;
+        let zikirAudioCtx = null;
+
+        function getTodayKey() {
+            const n = new Date();
+            return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+        }
+
+        function formatHistoryTimestamp(dateObj) {
+            const d = dateObj.getDate();
+            const m = MONTH_NAMES_TR[dateObj.getMonth()].slice(0, 3);
+            const hh = String(dateObj.getHours()).padStart(2, "0");
+            const mm = String(dateObj.getMinutes()).padStart(2, "0");
+            return `${d} ${m} ${hh}:${mm}`;
+        }
+
+        function loadZikirData() {
+            try {
+                const raw = localStorage.getItem(ZIKIR_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed) && parsed.length > 0) {
+                        zikirList = parsed.map((z) => ({
+                            ...z,
+                            totalCount: typeof z.totalCount === "number" ? z.totalCount : 0,
+                            completedRounds: typeof z.completedRounds === "number" ? z.completedRounds : 0,
+                            dailyCounts: z.dailyCounts && typeof z.dailyCounts === "object" ? z.dailyCounts : {},
+                            history: Array.isArray(z.history) ? z.history : []
+                        }));
+                        return;
+                    }
+                }
+            } catch (e) {}
+            zikirList = JSON.parse(JSON.stringify(DEFAULT_ZIKIRS));
+        }
+
+        function saveZikirData() {
+            try {
+                localStorage.setItem(ZIKIR_STORAGE_KEY, JSON.stringify(zikirList));
+            } catch (e) {}
+        }
+
+        function getActiveZikir() {
+            return zikirList.find((z) => z.id === activeZikirId) || null;
+        }
+
+        function playZikirClickSound(isRoundComplete = false) {
+            if (!zikirSoundOn) return;
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!zikirAudioCtx) zikirAudioCtx = new AudioCtx();
+                if (zikirAudioCtx.state === "suspended") zikirAudioCtx.resume();
+
+                const osc = zikirAudioCtx.createOscillator();
+                const gain = zikirAudioCtx.createGain();
+                osc.type = isRoundComplete ? "triangle" : "sine";
+                osc.frequency.setValueAtTime(isRoundComplete ? 880 : 520, zikirAudioCtx.currentTime);
+                gain.gain.setValueAtTime(0.12, zikirAudioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, zikirAudioCtx.currentTime + (isRoundComplete ? 0.25 : 0.06));
+                osc.connect(gain);
+                gain.connect(zikirAudioCtx.destination);
+                osc.start();
+                osc.stop(zikirAudioCtx.currentTime + (isRoundComplete ? 0.25 : 0.06));
+            } catch (e) {}
+        }
+
+        function triggerZikirHaptic(isRoundComplete = false) {
+            if (!zikirVibrateOn || !navigator.vibrate) return;
+            try {
+                navigator.vibrate(isRoundComplete ? [40, 40, 60] : 18);
+            } catch (e) {}
+        }
+
+        function renderZikirCards() {
+            const grid = document.getElementById("zikirCardsGrid");
+            if (!grid) return;
+
+            grid.innerHTML = zikirList.map((z) => {
+                const remaining = Math.max(0, z.target - z.count);
+                return `
+                    <button type="button" onclick="openZikirCounter('${z.id}')" class="glass-panel rounded-2xl p-4 text-left hover:border-ramadan-gold/60 hover:bg-ramadan-800/50 transition group flex flex-col justify-between gap-2.5">
+                        <div class="flex items-start justify-between gap-2 w-full">
+                            <div>
+                                <div class="font-bold text-base text-white group-hover:text-ramadan-goldLight transition">${z.title}</div>
+                                <div class="text-xs text-slate-400 line-clamp-1 mt-0.5">${z.reading}</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-lime-400/15 text-lime-300 border border-lime-400/30 shrink-0">
+                                ${z.target}
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-white/5 w-full">
+                            <span>Toplam: <strong class="text-slate-200">${z.totalCount || 0}</strong> • Biten Tur: <strong class="text-lime-300">${z.completedRounds || 0}</strong></span>
+                            <span class="text-ramadan-goldLight font-semibold">Kalan: ${remaining}</span>
+                        </div>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        window.openZikirCounter = function (id) {
+            activeZikirId = id;
+            zikirTextMode = "reading";
+            zikirTextCollapsed = false;
+            stopZikirAuto();
+
+            document.getElementById("zikirListView").classList.add("hidden");
+            document.getElementById("zikirCounterView").classList.remove("hidden");
+            renderActiveZikirUI();
+            if (window.lucide) lucide.createIcons();
+        };
+
+        function renderActiveZikirUI() {
+            const z = getActiveZikir();
+            if (!z) return;
+
+            document.getElementById("activeZikirTitle").textContent = z.title;
+
+            const delBtn = document.getElementById("deleteCustomZikirBtn");
+            const spacer = document.getElementById("deleteBtnSpacer");
+            if (z.custom) {
+                delBtn.classList.remove("hidden");
+                spacer.classList.add("hidden");
+            } else {
+                delBtn.classList.add("hidden");
+                spacer.classList.remove("hidden");
+            }
+
+            const textEl = document.getElementById("activeZikirText");
+            const readingBtn = document.getElementById("zikirTabReading");
+            const meaningBtn = document.getElementById("zikirTabMeaning");
+            if (zikirTextMode === "reading") {
+                textEl.textContent = z.reading || z.title;
+                readingBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/25 text-emerald-300 transition";
+                meaningBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white transition";
+            } else {
+                textEl.textContent = z.meaning || "Anlam bilgisi girilmedi.";
+                meaningBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/25 text-emerald-300 transition";
+                readingBtn.className = "px-2.5 py-0.5 rounded-full text-[11px] font-semibold text-slate-400 hover:text-white transition";
+            }
+            textEl.classList.toggle("hidden", zikirTextCollapsed);
+
+            const remaining = Math.max(0, z.target - z.count);
+            document.getElementById("zikirRemainingNum").textContent = remaining;
+            document.getElementById("zikirRoundCountText").textContent = `Bu turda ${z.count}`;
+            document.getElementById("zikirTurBadge").textContent = `Tur ${z.round}`;
+            document.getElementById("zikirTotalInlineBadge").textContent = `Toplam: ${z.totalCount || 0}`;
+
+            const ring = document.getElementById("zikirProgressRing");
+            const ratio = z.target > 0 ? Math.min(1, z.count / z.target) : 0;
+            ring.style.strokeDasharray = RING_CIRCUMFERENCE.toFixed(2);
+            ring.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
+
+            const t99 = document.getElementById("target99Btn");
+            const t33 = document.getElementById("target33Btn");
+            if (z.target === 99) {
+                t99.className = "px-2.5 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 bg-lime-400/20 text-lime-300 border border-lime-400/50";
+                t33.className = "px-2.5 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 glass-card text-slate-300";
+            } else if (z.target === 33) {
+                t33.className = "px-2.5 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 bg-lime-400/20 text-lime-300 border border-lime-400/50";
+                t99.className = "px-2.5 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 glass-card text-slate-300";
+            } else {
+                t99.className = "px-2.5 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 glass-card text-slate-300";
+                t33.className = "px-2.5 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 glass-card text-slate-300";
+            }
+
+            const todayKey = getTodayKey();
+            document.getElementById("zikirStatTotal").textContent = z.totalCount || 0;
+            document.getElementById("zikirStatRounds").textContent = z.completedRounds || 0;
+            document.getElementById("zikirStatToday").textContent = (z.dailyCounts && z.dailyCounts[todayKey]) || 0;
+
+            const histEl = document.getElementById("zikirHistoryList");
+            if (!z.history || z.history.length === 0) {
+                histEl.innerHTML = `<div class="text-slate-400 text-center py-1.5">Henüz tamamlanan tur kaydı yok.</div>`;
+            } else {
+                histEl.innerHTML = z.history.map((item) => `
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg bg-ramadan-950/60 border border-white/5">
+                        <span class="text-slate-200 font-medium">
+                            <strong class="text-lime-300">${item.target}</strong> yapıldı • ${item.roundNo}. Tur
+                        </span>
+                        <span class="text-[10px] text-slate-400 font-mono shrink-0">${item.time}</span>
+                    </div>
+                `).join("");
+            }
+
+            updateZikirControlButtons();
+        }
+
+        function updateZikirControlButtons() {
+            const soundBtn = document.getElementById("zikirSoundToggleBtn");
+            const vibBtn = document.getElementById("zikirVibrateToggleBtn");
+            const autoBtn = document.getElementById("zikirAutoToggleBtn");
+
+            if (zikirSoundOn) {
+                soundBtn.className = "py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold bg-lime-400/20 text-lime-300 transition";
+                soundBtn.innerHTML = `<i data-lucide="volume-2" class="w-4 h-4"></i><span>Ses</span>`;
+            } else {
+                soundBtn.className = "py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-300 hover:bg-white/5 transition";
+                soundBtn.innerHTML = `<i data-lucide="volume-x" class="w-4 h-4"></i><span>Ses</span>`;
+            }
+
+            if (zikirVibrateOn) {
+                vibBtn.className = "py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold bg-lime-400/20 text-lime-300 transition";
+            } else {
+                vibBtn.className = "py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-300 hover:bg-white/5 transition";
+            }
+
+            if (zikirAutoTimer) {
+                autoBtn.className = "py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold bg-rose-500/25 text-rose-300 border border-rose-500/40 transition";
+                autoBtn.innerHTML = `<i data-lucide="stop-circle" class="w-4 h-4"></i><span>Durdur</span>`;
+            } else {
+                autoBtn.className = "py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-slate-300 hover:bg-white/5 transition";
+                autoBtn.innerHTML = `<i data-lucide="play-circle" class="w-4 h-4"></i><span>Otomatik</span>`;
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function incrementActiveZikir() {
+            const z = getActiveZikir();
+            if (!z) return;
+
+            z.count += 1;
+            z.totalCount = (z.totalCount || 0) + 1;
+            const todayKey = getTodayKey();
+            if (!z.dailyCounts) z.dailyCounts = {};
+            z.dailyCounts[todayKey] = (z.dailyCounts[todayKey] || 0) + 1;
+
+            let completed = false;
+            if (z.count >= z.target) {
+                completed = true;
+                z.completedRounds = (z.completedRounds || 0) + 1;
+                if (!z.history) z.history = [];
+                z.history.unshift({
+                    target: z.target,
+                    roundNo: z.completedRounds,
+                    time: formatHistoryTimestamp(new Date())
+                });
+                if (z.history.length > 40) z.history.pop();
+                z.count = 0;
+                z.round += 1;
+            }
+
+            playZikirClickSound(completed);
+            triggerZikirHaptic(completed);
+            saveZikirData();
+            renderActiveZikirUI();
+        }
+
+        function stopZikirAuto() {
+            if (zikirAutoTimer) {
+                clearInterval(zikirAutoTimer);
+                zikirAutoTimer = null;
+            }
+            updateZikirControlButtons();
+        }
+
+        function startZikirAuto() {
+            stopZikirAuto();
+            const ms = Math.max(500, Math.round(zikirAutoIntervalSec * 1000));
+            zikirAutoTimer = setInterval(() => {
+                incrementActiveZikir();
+            }, ms);
+            updateZikirControlButtons();
+        }
+
+        function initZikirmatik() {
+            loadZikirData();
+            renderZikirCards();
+
+            const addModal = document.getElementById("addZikirModal");
+            const autoModal = document.getElementById("zikirAutoModal");
+            const autoSlider = document.getElementById("zikirAutoSlider");
+            const autoSpeedDisplay = document.getElementById("zikirAutoSpeedDisplay");
+
+            document.getElementById("openAddZikirBtn").addEventListener("click", () => {
+                document.getElementById("newZikirTitle").value = "";
+                document.getElementById("newZikirReading").value = "";
+                document.getElementById("newZikirMeaning").value = "";
+                document.getElementById("newZikirTarget").value = "99";
+                addModal.classList.remove("hidden");
+                addModal.classList.add("flex");
+            });
+
+            document.getElementById("closeAddZikirBtn").addEventListener("click", () => {
+                addModal.classList.add("hidden");
+                addModal.classList.remove("flex");
+            });
+
+            addModal.addEventListener("click", (e) => {
+                if (e.target === addModal) {
+                    addModal.classList.add("hidden");
+                    addModal.classList.remove("flex");
+                }
+            });
+
+            document.getElementById("saveNewZikirBtn").addEventListener("click", () => {
+                const title = document.getElementById("newZikirTitle").value.trim();
+                if (!title) return;
+                const reading = document.getElementById("newZikirReading").value.trim() || title;
+                const meaning = document.getElementById("newZikirMeaning").value.trim() || "Özel zikir";
+                const target = parseInt(document.getElementById("newZikirTarget").value || "99", 10);
+
+                const newItem = {
+                    id: "custom_" + Date.now(),
+                    title,
+                    reading,
+                    meaning,
+                    target,
+                    count: 0,
+                    round: 1,
+                    totalCount: 0,
+                    completedRounds: 0,
+                    dailyCounts: {},
+                    history: [],
+                    custom: true
+                };
+                zikirList.push(newItem);
+                saveZikirData();
+                renderZikirCards();
+                addModal.classList.add("hidden");
+                addModal.classList.remove("flex");
+                window.openZikirCounter(newItem.id);
+            });
+
+            document.getElementById("backToZikirListBtn").addEventListener("click", () => {
+                stopZikirAuto();
+                document.getElementById("zikirCounterView").classList.add("hidden");
+                document.getElementById("zikirListView").classList.remove("hidden");
+                renderZikirCards();
+            });
+
+            document.getElementById("deleteCustomZikirBtn").addEventListener("click", () => {
+                const z = getActiveZikir();
+                if (!z || !z.custom) return;
+                stopZikirAuto();
+                zikirList = zikirList.filter((item) => item.id !== z.id);
+                saveZikirData();
+                activeZikirId = null;
+                document.getElementById("zikirCounterView").classList.add("hidden");
+                document.getElementById("zikirListView").classList.remove("hidden");
+                renderZikirCards();
+            });
+
+            document.getElementById("zikirTabReading").addEventListener("click", () => {
+                zikirTextMode = "reading";
+                zikirTextCollapsed = false;
+                renderActiveZikirUI();
+            });
+
+            document.getElementById("zikirTabMeaning").addEventListener("click", () => {
+                zikirTextMode = "meaning";
+                zikirTextCollapsed = false;
+                renderActiveZikirUI();
+            });
+
+            document.getElementById("toggleZikirTextBtn").addEventListener("click", () => {
+                zikirTextCollapsed = !zikirTextCollapsed;
+                renderActiveZikirUI();
+            });
+
+            document.getElementById("zikirTapBtn").addEventListener("click", () => {
+                incrementActiveZikir();
+            });
+
+            document.getElementById("target99Btn").addEventListener("click", () => {
+                const z = getActiveZikir();
+                if (!z) return;
+                z.target = 99;
+                if (z.count >= z.target) z.count = 0;
+                saveZikirData();
+                renderActiveZikirUI();
+            });
+
+            document.getElementById("target33Btn").addEventListener("click", () => {
+                const z = getActiveZikir();
+                if (!z) return;
+                z.target = 33;
+                if (z.count >= z.target) z.count = 0;
+                saveZikirData();
+                renderActiveZikirUI();
+            });
+
+            document.getElementById("zikirSoundToggleBtn").addEventListener("click", () => {
+                zikirSoundOn = !zikirSoundOn;
+                updateZikirControlButtons();
+            });
+
+            document.getElementById("zikirVibrateToggleBtn").addEventListener("click", () => {
+                zikirVibrateOn = !zikirVibrateOn;
+                updateZikirControlButtons();
+            });
+
+            document.getElementById("zikirResetBtn").addEventListener("click", () => {
+                const z = getActiveZikir();
+                if (!z) return;
+                stopZikirAuto();
+                z.count = 0;
+                saveZikirData();
+                renderActiveZikirUI();
+            });
+
+            document.getElementById("clearZikirHistoryBtn").addEventListener("click", () => {
+                const z = getActiveZikir();
+                if (!z) return;
+                z.history = [];
+                z.completedRounds = 0;
+                z.totalCount = 0;
+                z.dailyCounts = {};
+                z.round = 1;
+                z.count = 0;
+                saveZikirData();
+                renderActiveZikirUI();
+            });
+
+            document.getElementById("zikirAutoToggleBtn").addEventListener("click", () => {
+                if (zikirAutoTimer) {
+                    stopZikirAuto();
+                } else {
+                    autoSlider.value = String(zikirAutoIntervalSec);
+                    autoSpeedDisplay.textContent = `${zikirAutoIntervalSec} sn`;
+                    autoModal.classList.remove("hidden");
+                    autoModal.classList.add("flex");
+                }
+            });
+
+            autoSlider.addEventListener("input", () => {
+                zikirAutoIntervalSec = parseFloat(autoSlider.value);
+                autoSpeedDisplay.textContent = `${zikirAutoIntervalSec} sn`;
+            });
+
+            document.getElementById("zikirAutoClosePanelBtn").addEventListener("click", () => {
+                autoModal.classList.add("hidden");
+                autoModal.classList.remove("flex");
+            });
+
+            autoModal.addEventListener("click", (e) => {
+                if (e.target === autoModal) {
+                    autoModal.classList.add("hidden");
+                    autoModal.classList.remove("flex");
+                }
+            });
+
+            document.getElementById("zikirAutoStartStopBtn").addEventListener("click", () => {
+                autoModal.classList.add("hidden");
+                autoModal.classList.remove("flex");
+                startZikirAuto();
+            });
+        }
+    </script>
+</body>
+</html>
